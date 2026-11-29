@@ -18,6 +18,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > University aesthetic, old libraries, warm paper textures, traditional serifs, gold/crimson accents.
 
+### [Anime Ink Scarlet](./templates/Anime-Ink-Scarlet/)
+
+<p>
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-01-anime-hero.png" width="32.5%" alt="Anime Ink Scarlet — slide 01" />
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-02-ink-cream-sections.png" width="32.5%" alt="Anime Ink Scarlet — slide 02" />
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-03-footer-wordmark.png" width="32.5%" alt="Anime Ink Scarlet — slide 03" />
+</p>
+
+> Anime ink-scarlet glitch-terminal style: alternating ink #0f0e15 / cream #f3ede2 surfaces with a single scarlet #f43d3f accent; Anton display × Geist Mono terminal labels × CJK 900. Signature motion reproduced from live measurements — rotate(-1.4°) scarlet ticker ribbons (30s/36s, ≈35px/s), character 7.5s ±10px float + 6s scanline sweep + 3.6s offset crosshairs, 1.2s steps(1) terminal caret wordmark, 7s-cycle 0.25s glitch bursts with clip-path chromatic layers, ±2.5vw/30s giant outline watermark drift, hide-on-scroll nav, footer cat 87px IO reveal, ±7° fanned device and model cards. Ink/paper theme flip, full prefers-reduced-motion fallback. All copy and names are test data.
+
 ### [Art Deco](./templates/Art-Deco/)
 
 <p>

@@ -18,6 +18,16 @@
 
 > 学院派美学，古老图书馆气息，温暖纸张质感，传统衬线字体，金/绯红点缀。
 
+### [Anime Ink Scarlet](./templates/Anime-Ink-Scarlet/)
+
+<p>
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-01-anime-hero.png" width="32.5%" alt="Anime Ink Scarlet — slide 01" />
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-02-ink-cream-sections.png" width="32.5%" alt="Anime Ink Scarlet — slide 02" />
+  <img src="./assets/screenshots/Anime-Ink-Scarlet-03-footer-wordmark.png" width="32.5%" alt="Anime Ink Scarlet — slide 03" />
+</p>
+
+> 动漫墨红故障终端风：墨黑 #0f0e15 / 米纸 #f3ede2 双底交替 + 猩红 #f43d3f 单强调，Anton 展示体 × Geist Mono 终端标签 × CJK 900。签名动效按源站实测复刻——rotate(-1.4°) 猩红斜缎带跑马灯（30s/36s，≈35px/s）、角色 7.5s ±10px 呼吸漂浮 + 6s 扫描线巡回 + 3.6s 错相准星、1.2s steps(1) 终端光标品牌字、7s 周期 0.25s glitch 爆发（含 clip-path 色散层）、±2.5vw/30s 巨型描边字水印漂移、下滚隐藏导航、页脚猫 87px IO 浮现、±7° 扇形样机与模型卡。纸墨双主题翻转，prefers-reduced-motion 全量降级。示例文案与名称均为测试数据。
+
 ### [Art Deco](./templates/Art-Deco/)
 
 <p>

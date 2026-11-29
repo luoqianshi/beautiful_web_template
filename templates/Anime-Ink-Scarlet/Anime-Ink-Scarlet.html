@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Ink Scarlet — Demo Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#f43d3f; --red-deep:#cf2b30; --blue:#a9c6e8;
+  --ink:#0f0e15; --ink-2:#16151e; --ink-3:#201f2a;
+  --cream:#f3ede2; --cream-2:#eae2d2; --paper:#faf6ee;
+  --bg-a:var(--ink); --bg-a-2:var(--ink-2); --bg-a-3:var(--ink-3);
+  --fg-a:#f3ede2; --muted-a:#918f9e; --line-a:rgba(243,237,226,.14);
+  --bg-b:var(--cream); --bg-b-2:var(--cream-2); --paper-b:var(--paper);
+  --fg-b:#14131b; --muted-b:#5d5b66; --line-b:rgba(20,19,27,.16);
+  --glow-red:0 0 10px rgba(244,61,63,.55);
+  --paper-sm:0 4px 8px rgba(15,14,21,.03);
+  --paper-lg:0 14px 34px rgba(15,14,21,.06);
+  --r-sm:10px; --r-md:12px; --r-lg:14px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --display:"Anton","Arial Narrow",sans-serif;
+  --font:"Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --cjk:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --header-h:63px;
+}
+html[data-theme="light"]{
+  --bg-a:var(--cream); --bg-a-2:var(--cream-2); --bg-a-3:#e2d9c6;
+  --fg-a:#14131b; --muted-a:#5d5b66; --line-a:rgba(20,19,27,.16);
+  --bg-b:var(--ink); --bg-b-2:var(--ink-2); --paper-b:var(--ink-3);
+  --fg-b:#f3ede2; --muted-b:#918f9e; --line-b:rgba(243,237,226,.14);
+  --paper-sm:0 4px 8px rgba(15,14,21,.25);
+  --paper-lg:0 14px 34px rgba(15,14,21,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);font-size:16px;line-height:1.6;background:var(--bg-a);color:var(--fg-a);overflow-x:clip;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,svg{display:block}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:3.3px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+.s-a{background:var(--bg-a);color:var(--fg-a)}
+.s-b{background:var(--bg-b);color:var(--fg-b)}
+.section{padding:128px 0}
+.sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:88px;align-items:end;margin-bottom:64px}
+.sec-head h2{font-family:var(--cjk);font-size:54px;font-weight:900;line-height:1.15;letter-spacing:.54px;margin-top:20px}
+.sec-head h2 .accent{color:var(--red)}
+.sec-head .lead{color:var(--muted-a);font-size:17px}
+.s-b .sec-head .lead{color:var(--muted-b)}
+.s-b .eyebrow{color:var(--red-deep)}
+
+/* ---------- header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);background:color-mix(in srgb,var(--bg-a) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-a);transition:transform .3s var(--ease-out),background-color .25s}
+.site-header.nav-hidden{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--header-h)}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:1px;display:flex;align-items:baseline}
+.logo .caret{display:inline-block;width:9px;height:14px;background:var(--red);margin-left:3px;animation:caretBlink 1.2s steps(1) infinite}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px}
+.nav-links a{color:var(--fg-a);opacity:.85;transition:color .18s,opacity .18s}
+.nav-links a:hover{color:var(--red);opacity:1}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:var(--r-sm);padding:15px 30px;font-size:15px;font-weight:600;line-height:1.2;border:2px solid transparent;transition:transform .18s,background .18s,color .18s,border-color .18s;white-space:nowrap}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--red);color:#f3ede2}
+.btn-primary:hover{background:var(--red-deep);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--fg-a);border-color:var(--fg-a)}
+.btn-outline:hover{color:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.s-b .btn-outline{color:var(--fg-b);border-color:var(--fg-b)}
+.s-b .btn-outline:hover{color:var(--red);border-color:var(--red)}
+.btn-ghost{background:transparent;color:var(--muted-a);padding:15px 8px}
+.btn-ghost:hover{color:var(--fg-a)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn-sm{padding:9px 16px;font-size:13px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.link-arrow{font-size:14px;color:var(--muted-a);transition:color .18s}
+.link-arrow:hover{color:var(--fg-a)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:144px 0 84px;min-height:880px;display:flex;align-items:center;overflow:clip;
+  background:radial-gradient(80% 62% at 68% 40%,rgba(244,61,63,.13) 0%,transparent 64%),linear-gradient(97deg,var(--bg-a) 34%,color-mix(in srgb,var(--bg-a) 60%,#000) 52%,color-mix(in srgb,var(--bg-a) 25%,#000) 68%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--fg-a) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--fg-a) 4%,transparent) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-watermark{position:absolute;top:26px;left:50%;font-family:var(--display);font-size:340px;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--red) 35%,transparent);letter-spacing:8px;animation:wmDrift 30s ease-in-out infinite alternate;pointer-events:none;user-select:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:55% 45%;width:100%;align-items:center}
+.hero-copy{position:relative;z-index:2;padding-right:24px}
+.hero-tag{animation:heroIn .9s var(--ease-out) .15s both}
+.hero-brand{font-family:var(--display);font-size:clamp(90px,11vw,158px);line-height:.95;letter-spacing:2px;margin:22px 0 18px;animation:heroIn .9s var(--ease-out) .3s both;display:flex;align-items:baseline}
+.hero-brand .i-dot{color:var(--red);font-size:.62em;transform:translateY(-.28em);margin:0 .02em}
+.hero-brand .u-caret{display:inline-block;width:.32em;height:.14em;background:var(--red);margin-left:.06em;animation:caretBlink 1.2s steps(1) infinite}
+.hero-title{font-family:var(--cjk);font-size:49px;font-weight:900;line-height:1.12;letter-spacing:.49px;animation:heroIn .9s var(--ease-out) .45s both}
+.glitch{position:relative;color:var(--red);animation:glitchJitter 7s steps(1) infinite}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.glitch::before{color:var(--blue);animation:glitchLayerA 7s steps(1) infinite}
+.glitch::after{color:var(--red-deep);animation:glitchLayerB 7s steps(1) infinite}
+.hero-lead{margin:22px 0 36px;max-width:480px;color:var(--muted-a);font-size:17px;animation:heroIn .9s var(--ease-out) .45s both}
+.hero-ctas{display:flex;align-items:center;gap:16px;flex-wrap:wrap;animation:heroIn .9s var(--ease-out) .6s both}
+.hero-more{margin-top:22px;animation:heroIn .9s var(--ease-out) .6s both}
+.hero-meta{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 28px;font-family:var(--mono);font-size:11.5px;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted-a);animation:heroIn .9s var(--ease-out) .75s both}
+.hero-meta span{display:flex;align-items:center;gap:9px}
+.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+.hero-chara{position:relative;z-index:1;justify-self:end;width:min(576px,100%);animation:heroInX .9s var(--ease-out) .45s both}
+.chara-stage{position:relative;animation:charaFloat 7.5s ease-in-out infinite}
+.chara-stage img{width:100%;height:auto;border-radius:var(--r-lg);filter:drop-shadow(0 0 60px rgba(244,61,63,.25))}
+.chara-scanline{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,rgba(244,61,63,.85),rgba(169,198,232,.5),transparent);animation:scanSweep 6s linear infinite;pointer-events:none}
+.cross{position:absolute;font-family:var(--mono);font-size:20px;color:var(--fg-a);animation:crossBlink 3.6s ease infinite;pointer-events:none}
+.cross.tl{top:-22px;left:12px}
+.cross.br{bottom:-26px;right:16px;animation-delay:1.8s}
+.chara-tag{position:absolute;left:-14px;bottom:64px;background:var(--bg-a);border-left:3px solid var(--red);padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--fg-a)}
+.chara-tag .u{display:inline-block;width:8px;height:2px;background:var(--red);vertical-align:middle;margin-left:4px;animation:caretBlink 1.2s steps(1) infinite}
+.hero-side-tag{position:absolute;right:14px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mono);font-size:10.5px;letter-spacing:3px;color:var(--muted-a);animation:heroIn .9s var(--ease-out) .75s both}
+.hero-side-tag b{color:var(--red);font-weight:600}
+
+/* ---------- ticker ---------- */
+.ticker{position:relative;z-index:3;background:linear-gradient(90deg,var(--red),#ff7a5c);transform:rotate(-1.4deg);width:104%;margin:-26px -2%;overflow:clip;box-shadow:0 6px 24px rgba(244,61,63,.3)}
+.ticker-track{display:flex;width:max-content;animation:tickerScroll 30s linear infinite}
+.ticker.slow .ticker-track{animation-duration:36s}
+.ticker-group{display:flex;align-items:center;gap:34px;padding:16px 17px;white-space:nowrap}
+.ticker-group .t-en{font-family:var(--display);font-size:24px;letter-spacing:1.5px;color:#fff}
+.ticker-group .t-cn{font-family:var(--cjk);font-size:20px;font-weight:900;color:var(--ink)}
+.ticker-group .t-dot{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.65}
+
+/* ---------- devices / fans ---------- */
+.fan{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;padding:20px 0 40px}
+.device{background:var(--paper-b);color:var(--fg-b);border:1px solid var(--line-b);border-radius:9px 9px 2px 2px;box-shadow:var(--paper-lg);overflow:hidden}
+.device .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line-b)}
+.device .bar i{width:9px;height:9px;border-radius:50%;background:var(--line-b)}
+.device .bar i:first-child{background:var(--red)}
+.device .body{padding:18px;font-family:var(--mono);font-size:11px;line-height:2;color:var(--muted-b)}
+.device .body .hl{color:var(--red)}
+.device.main{width:46%;z-index:3}
+.device.left{width:30%;transform:rotate(-7deg) translate(34px,12px) scale(.98);z-index:2}
+.device.right{width:30%;transform:rotate(7deg) translate(-34px,12px) scale(.98);z-index:2}
+.device.phone{width:15%;border-radius:14px;transform:translate(-10px,20px);z-index:4}
+.io-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.io-reveal.in{opacity:1;transform:translateY(0)}
+.fan .device.left.io-reveal{transform:rotate(-7deg) translate(34px,36px) scale(.98)}
+.fan .device.left.io-reveal.in{transform:rotate(-7deg) translate(34px,12px) scale(.98)}
+.fan .device.right.io-reveal{transform:rotate(7deg) translate(-34px,36px) scale(.98)}
+.fan .device.right.io-reveal.in{transform:rotate(7deg) translate(-34px,12px) scale(.98)}
+
+/* ---------- feature triad ---------- */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:72px}
+.triad .item{border-top:1px solid var(--line-a);padding-top:22px}
+.s-b .triad .item{border-top-color:var(--line-b)}
+.triad .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--red);letter-spacing:1px}
+.triad h3{font-family:var(--cjk);font-size:19px;font-weight:800;margin:14px 0 10px}
+.triad p{font-size:15px;color:var(--muted-a)}
+.s-b .triad p{color:var(--muted-b)}
+
+/* ---------- model cards ---------- */
+.harness-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.mfan{position:relative;height:300px}
+.mcard{position:absolute;top:30px;left:50%;width:240px;background:var(--bg-a-2);border:1px solid var(--line-a);border-radius:var(--r-md);padding:26px 22px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.mcard h4{font-family:var(--display);font-size:30px;letter-spacing:1px;line-height:1.05}
+.mcard .ver{font-family:var(--mono);font-size:11px;color:var(--muted-a);letter-spacing:1.5px;margin-top:12px}
+.mcard .tag{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:999px;padding:4px 10px}
+.mcard.m1{transform:translateX(calc(-50% - 150px)) rotate(-7deg) scale(.98);z-index:1}
+.mcard.m2{transform:translateX(-50%);z-index:3;border-color:color-mix(in srgb,var(--red) 55%,transparent);box-shadow:var(--glow-red),0 18px 44px rgba(0,0,0,.35)}
+.mcard.m3{transform:translateX(calc(-50% + 150px)) rotate(7deg) scale(.98);z-index:1}
+.terminal{margin-top:64px;background:var(--bg-a-2);border:1px solid var(--line-a);border-radius:var(--r-md);overflow:hidden}
+.terminal .bar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line-a);font-family:var(--mono);font-size:11px;color:var(--muted-a);letter-spacing:1.5px}
+.terminal .bar i{width:9px;height:9px;border-radius:50%;background:var(--line-a)}
+.terminal .bar i:first-child{background:var(--red)}
+.terminal pre{padding:22px;font-family:var(--mono);font-size:12.5px;line-height:2.1;color:var(--muted-a);overflow-x:auto}
+.terminal pre .hl{color:var(--red)}
+.terminal pre .ok{color:var(--fg-a)}
+
+/* ---------- paper cards & list ---------- */
+.toolbox-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:88px;align-items:start}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard{background:var(--paper-b);color:var(--fg-b);border:1px solid var(--line-b);border-radius:var(--r-sm);padding:22px;box-shadow:var(--paper-sm);transition:transform .18s,box-shadow .18s}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--paper-lg)}
+.pcard .k{font-family:var(--mono);font-size:11px;letter-spacing:1.8px;color:var(--red-deep);text-transform:uppercase}
+.pcard h3{font-family:var(--cjk);font-size:17px;font-weight:800;margin:12px 0 8px}
+.pcard p{font-size:14px;color:var(--muted-b)}
+.klist{border-top:1px solid var(--line-b)}
+.klist .row{display:flex;align-items:center;gap:22px;padding:20px 4px;border-bottom:1px solid var(--line-b)}
+.klist .cat{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--red-deep);width:76px;flex:none}
+.klist .txt{font-family:var(--cjk);font-weight:800;font-size:17px}
+.klist .plus{margin-left:auto;font-family:var(--mono);color:var(--muted-b)}
+
+/* ---------- component strip ---------- */
+.comp-strip{margin-top:72px;border:1px solid var(--line-b);border-radius:var(--r-lg);background:var(--paper-b);color:var(--fg-b);padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;box-shadow:var(--paper-sm)}
+.comp-strip h3{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;color:var(--red-deep);text-transform:uppercase;margin-bottom:18px}
+.comp-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted-b);text-transform:uppercase}
+.field input{background:var(--bg-b-2);border:1px solid var(--line-b);border-radius:var(--r-sm);padding:12px 16px;font-family:var(--mono);font-size:13px;color:var(--fg-b);transition:border-color .18s}
+.field input:focus{outline:none;border-color:var(--red)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--line-b);color:var(--muted-b)}
+.badge.red{color:var(--red-deep);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.badge.solid{background:var(--red);border-color:var(--red);color:#fff}
+.badge.ink{background:var(--fg-b);border-color:var(--fg-b);color:var(--bg-b)}
+
+/* ---------- manifesto / red band ---------- */
+.manifesto{background:var(--red);color:#fff;padding:72px 0 78px;text-align:center;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.manifesto p{font-family:var(--cjk);font-size:34px;font-weight:900;letter-spacing:1px}
+.manifesto .mono{display:block;margin-top:14px;font-size:11px;letter-spacing:3px;opacity:.8;text-transform:uppercase}
+.team-band{background:var(--red);padding:96px 0}
+.team-band .sec-head h2{color:#fff}
+.team-band .eyebrow{color:var(--ink)}
+.team-band .eyebrow::before{background:var(--ink)}
+.team-band .lead{color:rgba(255,255,255,.82)}
+.team-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--ink);color:var(--cream);border-radius:var(--r-md);padding:26px}
+.tcard .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+.tcard h3{font-family:var(--cjk);font-size:18px;font-weight:800;margin:14px 0 8px}
+.tcard p{font-size:13.5px;color:var(--muted-a)}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--bg-a-2);border:1px solid var(--line-a);border-radius:var(--r-md);padding:32px 28px;display:flex;flex-direction:column;gap:18px}
+.plan .name{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted-a)}
+.plan .price{font-family:var(--display);font-size:56px;line-height:1}
+.plan .price small{font-family:var(--mono);font-size:12px;color:var(--muted-a);letter-spacing:1px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted-a)}
+.plan ul li{display:flex;gap:10px;align-items:baseline}
+.plan ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-2px)}
+.plan.featured{border:2px solid var(--red);box-shadow:var(--glow-red)}
+.plan.featured .price{color:var(--red)}
+.plan .btn{justify-content:center}
+
+/* ---------- download hit ---------- */
+.download-hit{position:relative;background:linear-gradient(90deg,var(--red),#ff7a5c);color:#fff;padding:120px 0 130px;overflow:clip}
+.download-hit .wrap{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:48px}
+.get-word{font-family:var(--display);font-size:clamp(70px,9vw,128px);line-height:.95;letter-spacing:2px}
+.get-word .u{display:inline-block;width:.3em;height:.12em;background:var(--ink);animation:caretBlink 1.2s steps(1) infinite}
+.download-hit p{margin:22px 0 34px;font-size:17px;color:rgba(255,255,255,.9);max-width:420px}
+.btn-paper{background:var(--cream);color:var(--ink);border-color:var(--ink)}
+.btn-paper:hover{background:#fff;transform:translateY(-2px)}
+.hit-art{position:relative;justify-self:end;width:min(360px,100%)}
+.hit-art img{width:100%;border-radius:var(--r-lg);filter:drop-shadow(0 16px 18px rgba(15,14,21,.25))}
+.hit-cat{position:absolute;left:-70px;bottom:-20px;width:130px;animation:charaFloat 6.5s ease-in-out infinite}
+.hit-cat img{width:100%;height:auto;filter:none;border-radius:0}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;margin:0 auto;border-top:1px solid var(--line-b)}
+.faq-item{border-bottom:1px solid var(--line-b)}
+.faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 4px;cursor:pointer;font-family:var(--cjk);font-size:17px;font-weight:800;color:var(--fg-b);transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--red)}
+.faq-item summary .plus{font-family:var(--mono);font-size:18px;color:var(--muted-b);transition:transform .2s}
+.faq-item[open] summary .plus{transform:rotate(45deg)}
+.faq-item .answer{padding:0 4px 26px;font-size:15px;color:var(--muted-b);max-width:640px}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--bg-a);color:var(--fg-a);padding:72px 0 0;overflow:clip;border-top:1px solid var(--line-a)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;font-size:13.5px;color:var(--muted-a)}
+.foot-row a{transition:color .18s}
+.foot-row a:hover{color:var(--fg-a)}
+.foot-row .legal{margin-left:auto;font-size:12px}
+.theme-toggle{margin-left:12px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;border:1px solid var(--line-a);border-radius:999px;padding:7px 14px;color:var(--fg-a);background:transparent;transition:border-color .18s,color .18s}
+.theme-toggle:hover{border-color:var(--red);color:var(--red)}
+.foot-word{position:relative;height:250px;margin-top:48px;display:flex;justify-content:center;overflow:clip}
+.foot-word span{font-family:var(--display);font-size:330px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--red) 60%,transparent);letter-spacing:10px;user-select:none}
+.footer-cat{position:absolute;right:6%;bottom:-6px;width:150px;opacity:0;transform:translateY(87px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.footer-cat.in{opacity:1;transform:translateY(0)}
+.footer-cat img{width:100%;height:auto;animation:charaFloat 6.5s ease-in-out infinite}
+
+/* ---------- keyframes（实测参数复刻） ---------- */
+@keyframes tickerScroll{100%{transform:translateX(-50%)}}
+@keyframes charaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes caretBlink{50%{opacity:0}}
+@keyframes wmDrift{0%{transform:translate(calc(-50% - 2.5vw))}100%{transform:translate(calc(-50% + 2.5vw))}}
+@keyframes scanSweep{0%{opacity:0;top:8%}5%{opacity:.9}42%{opacity:.8;top:84%}48%,100%{opacity:0;top:86%}}
+@keyframes crossBlink{0%,86%,100%{opacity:.6}90%{opacity:.12}94%{opacity:.85}}
+@keyframes glitchJitter{0%,91%,95.5%,100%{transform:none}92%{transform:translate(-3px,1px)}93.5%{transform:translate(3px,-1px)}94.5%{transform:translate(-1px,2px)}}
+@keyframes glitchLayerA{0%,91%,95.5%,100%{opacity:0}92%{opacity:.75;clip-path:inset(8% 0 58%);transform:translate(-7px,2px)}93.5%{opacity:.75;clip-path:inset(52% 0 12%);transform:translate(5px,-2px)}94.5%{opacity:.6;clip-path:inset(30% 0 34%);transform:translate(-4px)}}
+@keyframes glitchLayerB{0%,91%,95.5%,100%{opacity:0}92%{opacity:.75;clip-path:inset(58% 0 8%);transform:translate(6px,-2px)}93.5%{opacity:.75;clip-path:inset(10% 0 60%);transform:translate(-5px,2px)}94.5%{opacity:.6;clip-path:inset(40% 0 22%);transform:translate(4px,1px)}}
+@keyframes heroIn{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes heroInX{0%{opacity:0;transform:translateX(32px)}100%{opacity:1;transform:translateX(0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .sec-head{grid-template-columns:1fr;gap:24px}
+  .sec-head h2{font-size:42px}
+  .hero-inner{grid-template-columns:1fr;gap:56px}
+  .hero-chara{justify-self:center;width:min(480px,90%)}
+  .hero-side-tag,.hero-watermark{display:none}
+  .harness-grid,.toolbox-grid{grid-template-columns:1fr;gap:56px}
+  .triad{grid-template-columns:1fr;gap:28px}
+  .team-cards,.plans{grid-template-columns:1fr}
+  .comp-strip{grid-template-columns:1fr}
+  .download-hit .wrap{grid-template-columns:1fr}
+  .hit-art{justify-self:center}
+  .mfan{height:280px}
+}
+@media (max-width:768px){
+  .section{padding:80px 0}
+  .hero{padding:110px 0 64px;min-height:0}
+  .hero-title{font-size:34px}
+  .sec-head h2{font-size:32px}
+  .nav-links a:not(.btn){display:none}
+  .fan{flex-wrap:wrap;gap:16px}
+  .device.main,.device.left,.device.right,.device.phone{width:100%;transform:none}
+  .fan .device.left.io-reveal,.fan .device.right.io-reveal{transform:translateY(24px)}
+  .fan .device.left.io-reveal.in,.fan .device.right.io-reveal.in{transform:translateY(0)}
+  .mcard.m1{transform:translateX(calc(-50% - 90px)) rotate(-7deg) scale(.9)}
+  .mcard.m3{transform:translateX(calc(-50% + 90px)) rotate(7deg) scale(.9)}
+  .pcards{grid-template-columns:1fr}
+  .foot-word span{font-size:180px}
+  .foot-word{height:150px}
+  .manifesto p{font-size:24px}
+  .cross{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .io-reveal,.footer-cat{opacity:1;transform:none}
+  .fan .device.left.io-reveal{transform:rotate(-7deg) translate(34px,12px) scale(.98)}
+  .fan .device.right.io-reveal{transform:rotate(7deg) translate(-34px,12px) scale(.98)}
+  .site-header.nav-hidden{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="#top">DEMO<span class="caret"></span></a>
+    <nav class="nav-links">
+      <a href="#experience">使用体验</a>
+      <a href="#harness">模型协作</a>
+      <a href="#open">开源共创</a>
+      <a href="#pricing">定价</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="#download">下载桌面版</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero s-a" id="top">
+  <div class="hero-watermark" aria-hidden="true">DEMO</div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow hero-tag">Ready when you are</div>
+      <div class="hero-brand" aria-label="DEMO">DEMO<span class="i-dot">▶</span>CLI<span class="u-caret"></span></div>
+      <h1 class="hero-title">一句话，<span class="glitch" data-text="交给伙伴">交给伙伴</span>。</h1>
+      <p class="hero-lead">Demo，一个开源、开箱即用的 AI 伙伴。连接你的多台电脑与手机，让任务、文件和模型跨设备相通；把熟悉的 Agent 和已有订阅放在一起，培养自己的搭档。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#download">⊞ 下载桌面版</a>
+        <a class="btn btn-outline" href="#open">GitHub ☆ 9.9k</a>
+      </div>
+      <div class="hero-more"><a class="link-arrow" href="#download">其他版本下载 →</a></div>
+      <div class="hero-meta">
+        <span>Demo Code + Demo CLI</span><span>更多模型</span><span>开源共创</span><span>桌面 + 移动</span>
+      </div>
+    </div>
+    <div class="hero-chara">
+      <div class="chara-stage">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20768%201024%22%20width%3D%22768%22%20height%3D%221024%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316151e%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230b0a14%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23020208%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.68%22%20cy%3D%22.36%22%20r%3D%22.6%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f43d3f%22%20stop-opacity%3D%22.34%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f43d3f%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23232a4e%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2312142a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0b18%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22cardi%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23efe7d8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cfc4ad%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22768%22%20height%3D%221024%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20width%3D%22768%22%20height%3D%221024%22%20fill%3D%22url%28%23glow%29%22/%3E%0A%20%20%3Cg%20stroke%3D%22%23f3ede2%22%20stroke-opacity%3D%22.05%22%20stroke-width%3D%221%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20256h768M0%20512h768M0%20768h768M256%200v1024M512%200v1024%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20back%20hair%20--%3E%0A%20%20%3Cpath%20d%3D%22M384%20120c-120%200-210%2092-216%20214-4%2084%2022%20150%208%20236-10%2062-40%20108-26%20176%2012%2058%2060%2096%20118%20108l232%202c64-14%20112-56%20122-118%2012-72-20-118-28-182-12-88%2016-152%2010-238-8-120-100-198-220-198z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3C%21--%20blue%20rim%20left%20--%3E%0A%20%20%3Cpath%20d%3D%22M172%20330c-8%2090%2018%20152%206%20240-9%2064-36%20108-24%20172%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3Cpath%20d%3D%22M200%20250c-20%2040-28%2080-28%20118%22%20fill%3D%22none%22%20stroke%3D%22%236fa0f0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%0A%20%20%3C%21--%20red%20rim%20right%20--%3E%0A%20%20%3Cpath%20d%3D%22M596%20320c10%2092-16%20156-6%20244%208%2066%2034%20112%2022%20176%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22/%3E%0A%20%20%3Cpath%20d%3D%22M566%20232c22%2042%2030%2084%2030%20124%22%20fill%3D%22none%22%20stroke%3D%22%23ff7a5c%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.75%22/%3E%0A%20%20%3C%21--%20neck%20%26%20face%20--%3E%0A%20%20%3Cpath%20d%3D%22M340%20560h88v96c0%2026-88%2026-88%200z%22%20fill%3D%22%23e9c9b2%22/%3E%0A%20%20%3Cpath%20d%3D%22M384%20250c-86%200-148%2066-148%20156%200%2062%2030%20118%2074%20148%2024%2016%2050%2024%2074%2024s50-8%2074-24c44-30%2074-86%2074-148%200-90-62-156-148-156z%22%20fill%3D%22%23f4dcc8%22/%3E%0A%20%20%3C%21--%20bangs%20--%3E%0A%20%20%3Cpath%20d%3D%22M236%20400c-4-110%2062-186%20148-186s152%2076%20148%20186c-14-40-34-64-52-72%206%2026%204%2048-6%2066-16-40-38-62-58-70%204%2022%200%2042-10%2058-18-36-42-54-64-58-30%2010-58%2040-72%2082-12-16-18-38-14-62-18%2012-32%2032-20%2056z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M262%20330c20-46%2056-76%2096-84%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3Cpath%20d%3D%22M506%20330c-18-44-52-74-92-84%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3C%21--%20side%20locks%20--%3E%0A%20%20%3Cpath%20d%3D%22M236%20396c-8%2060-2%20120%2014%20168%2010%2030%204%2060-10%2084%2026-8%2044-34%2046-66%204-58-14-120-12-186z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M532%20396c8%2060%202%20120-14%20168-10%2030-4%2060%2010%2084-26-8-44-34-46-66-4-58%2014-120%2012-186z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3C%21--%20eyes%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cpath%20d%3D%22M292%20452c14-14%2040-14%2054%200-14%2020-40%2020-54%200z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22319%22%20cy%3D%22452%22%20r%3D%2213%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22319%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23241a10%22/%3E%3Ccircle%20cx%3D%22323%22%20cy%3D%22447%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M288%20448c16-16%2044-16%2060%200%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M422%20452c14-14%2040-14%2054%200-14%2020-40%2020-54%200z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22449%22%20cy%3D%22452%22%20r%3D%2213%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22449%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23241a10%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22447%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M418%20448c16-16%2044-16%2060%200%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M290%20424c16-10%2038-10%2054-2M424%20422c16-8%2038-8%2054%202%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cpath%20d%3D%22M380%20492c4%206%204%2012%200%2016%22%20fill%3D%22none%22%20stroke%3D%22%23d9a98c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M362%20536c14%208%2030%208%2044%200%22%20fill%3D%22none%22%20stroke%3D%22%23b06a5a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M276%20496c10%206%2022%208%2032%206M460%20502c10%202%2022%200%2032-6%22%20stroke%3D%22%23f0b9a0%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%20fill%3D%22none%22/%3E%0A%20%20%3C%21--%20earring%20--%3E%0A%20%20%3Cpath%20d%3D%22M244%20500v26m-8-14h16%22%20stroke%3D%22%23c9cdd8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20body%3A%20cardigan%20%2B%20blue%20top%20--%3E%0A%20%20%3Cpath%20d%3D%22M384%20640c-130%200-224%2074-244%20190-8%2048-12%20110-12%20194h512c0-84-4-146-12-194-20-116-114-190-244-190z%22%20fill%3D%22url%28%23cardi%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M318%20662c20%2040%2044%2062%2066%2062s46-22%2066-62c-20-14-42-20-66-20s-46%206-66%2020z%22%20fill%3D%22%23a9c6e8%22/%3E%0A%20%20%3Cpath%20d%3D%22M318%20662c20%2040%2044%2062%2066%2062s46-22%2066-62%22%20fill%3D%22none%22%20stroke%3D%22%237fa3cf%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Cpath%20d%3D%22M384%20724v300%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Cpath%20d%3D%22M340%20760c14%2010%2030%2010%2044%200M340%20820c14%2010%2030%2010%2044%200%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%0A%20%20%3Cpath%20d%3D%22M150%20856c30-60%2070-96%20120-112M618%20856c-30-60-70-96-120-112%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20opacity%3D%22.7%22/%3E%0A%20%20%3C%21--%20black%20cat%20on%20shoulder%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cpath%20d%3D%22M196%20700c-30%200-52%2022-52%2052%200%2040%2024%2066%2052%2066s52-26%2052-66c0-30-22-52-52-52z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M158%20668l-10-34%2030%2016zM234%20668l10-34-30%2016z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22676%22%20r%3D%2240%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20640l-8-26%2024%2012zM236%20640l8-26-24%2012z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22674%22%20r%3D%228%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22674%22%20r%3D%228%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22674%22%20r%3D%223.5%22%20fill%3D%22%230c0b12%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22674%22%20r%3D%223.5%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M192%20688c3%203%205%203%208%200%22%20stroke%3D%22%23f4dcc8%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M160%20706c22%2012%2050%2012%2072%200%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20fill%3D%22none%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22716%22%20r%3D%226%22%20fill%3D%22%23c9cdd8%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M244%20740c26%208%2040%2028%2036%2052%22%20stroke%3D%22%230c0b12%22%20stroke-width%3D%2214%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20660c-6%2014-6%2030%200%2044%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E" alt="动漫伙伴角色立绘：蓝黑发色、红色轮廓光，肩头黑猫" width="768" height="1024">
+        <div class="chara-scanline" aria-hidden="true"></div>
+        <span class="cross tl" aria-hidden="true">+</span>
+        <span class="cross br" aria-hidden="true">+</span>
+        <div class="chara-tag mono">DEMO // READY<span class="u"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side-tag mono" aria-hidden="true">XD·DEMO — PROJECT DEMO <b>◆</b> AGENT_READY</div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="t-en">DEMO</span><span class="t-dot"></span><span class="t-cn">一句话，交给伙伴。</span><span class="t-dot"></span>
+      <span class="t-en">DEMO CODE + DEMO CLI</span><span class="t-dot"></span><span class="t-cn">更多模型</span><span class="t-dot"></span>
+      <span class="t-cn">开源共创</span><span class="t-dot"></span><span class="t-cn">任你培养</span><span class="t-dot"></span>
+    </div>
+    <div class="ticker-group">
+      <span class="t-en">DEMO</span><span class="t-dot"></span><span class="t-cn">一句话，交给伙伴。</span><span class="t-dot"></span>
+      <span class="t-en">DEMO CODE + DEMO CLI</span><span class="t-dot"></span><span class="t-cn">更多模型</span><span class="t-dot"></span>
+      <span class="t-cn">开源共创</span><span class="t-dot"></span><span class="t-cn">任你培养</span><span class="t-dot"></span>
+    </div>
+  </div>
+</div>
+
+<section class="section s-b" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">One companion, every device</div>
+        <h2>所有设备，<br>问<span class="accent">同一个伙伴</span>。</h2>
+      </div>
+      <p class="lead">任务在电脑上开始，在手机上接手。文件、对话与模型订阅跨设备同步，无需自建服务器。</p>
+    </div>
+    <div class="fan">
+      <div class="device left io-reveal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">demo run --task report<br><span class="hl">▸ 正在汇总本周数据…</span><br>done in 4.2s</div>
+      </div>
+      <div class="device main io-reveal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">$ demo chat<br><span class="ok">&gt; 把报表发给团队</span><br><span class="hl">▸ 已生成图表并插入对话</span><br>✓ 3 台设备已同步<br><span class="ok">&gt; 手机上继续</span><br>▸ 会话已接力</div>
+      </div>
+      <div class="device right io-reveal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">models: 6 connected<br><span class="hl">▸ Demo 5 Preview</span><br>latency 180ms</div>
+      </div>
+      <div class="device phone io-reveal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">📱 remote<br><span class="hl">▸ 接手任务</span><br>✓ ok</div>
+      </div>
+    </div>
+    <div class="triad">
+      <div class="item"><div class="num">01</div><h3>跨设备接力</h3><p>电脑开始、手机接手，任务与上下文原样延续，不断线。</p></div>
+      <div class="item"><div class="num">02</div><h3>图表融入对话</h3><p>结果直接以图表与交互呈现，不再来回切换窗口。</p></div>
+      <div class="item"><div class="num">03</div><h3>订阅自带</h3><p>把你已有的模型订阅接进来，一个入口统一调度。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section s-a" id="harness">
+  <div class="wrap">
+    <div class="harness-grid">
+      <div>
+        <div class="eyebrow">Bring your own models</div>
+        <h2 style="font-family:var(--cjk);font-size:54px;font-weight:900;line-height:1.15;margin-top:20px">各有专长，<br>就让她<span style="color:var(--red)">博采众长</span>。</h2>
+        <p style="margin-top:22px;color:var(--muted-a);font-size:17px;max-width:420px">不同模型各有所长。Demo 把它们编排在同一条工作流里，按任务自动选择最合适的一个。</p>
+      </div>
+      <div class="mfan" aria-hidden="true">
+        <div class="mcard m1"><h4>DEMO<br>CODE</h4><div class="ver mono">v2.1 · coding</div><span class="tag">长于工程</span></div>
+        <div class="mcard m2"><h4>DEMO 5<br>PREVIEW</h4><div class="ver mono">v5.0 · reasoning</div><span class="tag">长于推理</span></div>
+        <div class="mcard m3"><h4>DEMO<br>MINI</h4><div class="ver mono">v1.4 · fast</div><span class="tag">长于速度</span></div>
+      </div>
+    </div>
+    <div class="terminal io-reveal">
+      <div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">demo — orchestrator</span></div>
+      <pre>$ demo route "重构支付模块并补测试"
+<span class="hl">▸ planner  → Demo 5 Preview</span>   拆解为 4 个子任务
+<span class="hl">▸ coder    → Demo Code</span>        生成补丁 12 处
+<span class="hl">▸ reviewer → Demo Mini</span>        快速回归 38 项
+<span class="ok">✓ 全部通过 · 用时 3m 42s · 已同步到 3 台设备</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section s-b" id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Open source, open toolbox</div>
+        <h2>你已经有的，<span class="accent">接着用</span>。</h2>
+      </div>
+      <p class="lead">技能、插件、MCP 与源码全部开放。把方法留下来，把工具接上来，把系统打通。</p>
+    </div>
+    <div class="toolbox-grid">
+      <div class="pcards">
+        <div class="pcard"><div class="k">Skill</div><h3>把好方法留下来</h3><p>把有效的流程沉淀为技能，下次直接复用。</p></div>
+        <div class="pcard"><div class="k">Plugin</div><h3>接上常用的工具</h3><p>日历、文档、表格，一键接入工作流。</p></div>
+        <div class="pcard"><div class="k">MCP</div><h3>接入自己的系统</h3><p>标准协议连接内部服务与数据源。</p></div>
+        <div class="pcard"><div class="k">Source</div><h3>一起把她做得更好</h3><p>源码开放，欢迎提交 issue 与 PR。</p></div>
+      </div>
+      <div class="klist">
+        <div class="row"><span class="cat">SKILL</span><span class="txt">角色记忆与偏好</span><span class="plus">+</span></div>
+        <div class="row"><span class="cat">PLUGIN</span><span class="txt">团队日程同步</span><span class="plus">+</span></div>
+        <div class="row"><span class="cat">MCP</span><span class="txt">内部知识库检索</span><span class="plus">+</span></div>
+        <div class="row"><span class="cat">SOURCE</span><span class="txt">本地部署指南</span><span class="plus">+</span></div>
+      </div>
+    </div>
+    <div class="comp-strip">
+      <div>
+        <h3>Buttons / 按钮体系</h3>
+        <div class="comp-row">
+          <button class="btn btn-primary">主按钮</button>
+          <button class="btn btn-outline">描边按钮</button>
+          <button class="btn btn-ghost">文字按钮 →</button>
+          <button class="btn btn-primary" disabled>禁用</button>
+        </div>
+        <h3>Badges / 徽章标签</h3>
+        <div class="badges">
+          <span class="badge red">Skill</span><span class="badge solid">New</span><span class="badge ink">Open Source</span><span class="badge">Mono Label</span>
+        </div>
+      </div>
+      <div>
+        <h3>Input / 输入框</h3>
+        <div class="field">
+          <label for="demoInput">任务指令</label>
+          <input id="demoInput" type="text" placeholder="例如：把本周数据整理成周报">
+        </div>
+        <div class="field">
+          <label for="demoKey">模型密钥（本地保存）</label>
+          <input id="demoKey" type="password" placeholder="sk-demo-0000">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p>开箱即用，长期并肩。</p>
+    <span class="mono">Demo manifesto · 示例文案</span>
+  </div>
+</section>
+
+<section class="team-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Teams already ship with AI</div>
+        <h2>先进的团队，已经和 AI 并肩工作。</h2>
+      </div>
+      <p class="lead">把经常合作的角色留下来：名字、职责、记忆和技能，下次需要她时，接着往下做。</p>
+    </div>
+    <div class="team-cards">
+      <div class="tcard"><div class="k">Research</div><h3>研究员小墨</h3><p>负责资料检索与证据核对，输出可引用的摘要。</p></div>
+      <div class="tcard"><div class="k">Engineering</div><h3>工程师阿绯</h3><p>负责实现与回归，补丁附带测试与说明。</p></div>
+      <div class="tcard"><div class="k">Ops</div><h3>管家团团</h3><p>安排例行任务，按时检查、执行和汇报。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section s-a" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Free software, paid service</div>
+        <h2>软件免费，<span class="accent">服务按需</span>。</h2>
+      </div>
+      <p class="lead">一个人开箱即用，一百个人也能统一治理。示例价格均为测试数据。</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">Solo</div>
+        <div class="price">¥0<small> / 永久</small></div>
+        <ul><li>开源桌面端全功能</li><li>自带模型订阅</li><li>跨设备接力</li><li>社区支持</li></ul>
+        <a class="btn btn-outline" href="#download">立即下载</a>
+      </div>
+      <div class="plan featured">
+        <div class="name" style="color:var(--red)">Team</div>
+        <div class="price">¥98<small> / 月 / 席位</small></div>
+        <ul><li>团队角色与记忆共享</li><li>例行任务编排</li><li>集中密钥与权限治理</li><li>优先支持</li></ul>
+        <a class="btn btn-primary" href="#download">开始试用</a>
+      </div>
+      <div class="plan">
+        <div class="name">Enterprise</div>
+        <div class="price" style="font-size:38px;padding-top:10px">联系我们</div>
+        <ul><li>私有化部署</li><li>审计与合规</li><li>专属模型编排</li><li>SLA 保障</li></ul>
+        <a class="btn btn-outline" href="#faq">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker slow" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="t-en">GET DEMO</span><span class="t-dot"></span><span class="t-cn">开源共创</span><span class="t-dot"></span>
+      <span class="t-en">DEMO CODE + DEMO CLI</span><span class="t-dot"></span><span class="t-cn">任你培养</span><span class="t-dot"></span>
+      <span class="t-cn">一句话，交给伙伴。</span><span class="t-dot"></span><span class="t-en">OPEN SOURCE</span><span class="t-dot"></span>
+    </div>
+    <div class="ticker-group">
+      <span class="t-en">GET DEMO</span><span class="t-dot"></span><span class="t-cn">开源共创</span><span class="t-dot"></span>
+      <span class="t-en">DEMO CODE + DEMO CLI</span><span class="t-dot"></span><span class="t-cn">任你培养</span><span class="t-dot"></span>
+      <span class="t-cn">一句话，交给伙伴。</span><span class="t-dot"></span><span class="t-en">OPEN SOURCE</span><span class="t-dot"></span>
+    </div>
+  </div>
+</div>
+
+<section class="download-hit" id="download">
+  <div class="wrap">
+    <div>
+      <div class="get-word">GET DEMO<span class="u"></span></div>
+      <p>把伙伴装进每一台设备。开源、免费、开箱即用——示例文案，仅作演示。</p>
+      <div class="comp-row">
+        <a class="btn btn-paper" href="#top">⊞ 下载桌面版</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:#fff" href="#open">查看源码</a>
+      </div>
+    </div>
+    <div class="hit-art">
+      <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20768%201024%22%20width%3D%22768%22%20height%3D%221024%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316151e%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230b0a14%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23020208%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.68%22%20cy%3D%22.36%22%20r%3D%22.6%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f43d3f%22%20stop-opacity%3D%22.34%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f43d3f%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23232a4e%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2312142a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0b18%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22cardi%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23efe7d8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cfc4ad%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22768%22%20height%3D%221024%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%3Crect%20width%3D%22768%22%20height%3D%221024%22%20fill%3D%22url%28%23glow%29%22/%3E%0A%20%20%3Cg%20stroke%3D%22%23f3ede2%22%20stroke-opacity%3D%22.05%22%20stroke-width%3D%221%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20256h768M0%20512h768M0%20768h768M256%200v1024M512%200v1024%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20back%20hair%20--%3E%0A%20%20%3Cpath%20d%3D%22M384%20120c-120%200-210%2092-216%20214-4%2084%2022%20150%208%20236-10%2062-40%20108-26%20176%2012%2058%2060%2096%20118%20108l232%202c64-14%20112-56%20122-118%2012-72-20-118-28-182-12-88%2016-152%2010-238-8-120-100-198-220-198z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3C%21--%20blue%20rim%20left%20--%3E%0A%20%20%3Cpath%20d%3D%22M172%20330c-8%2090%2018%20152%206%20240-9%2064-36%20108-24%20172%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3Cpath%20d%3D%22M200%20250c-20%2040-28%2080-28%20118%22%20fill%3D%22none%22%20stroke%3D%22%236fa0f0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%0A%20%20%3C%21--%20red%20rim%20right%20--%3E%0A%20%20%3Cpath%20d%3D%22M596%20320c10%2092-16%20156-6%20244%208%2066%2034%20112%2022%20176%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22/%3E%0A%20%20%3Cpath%20d%3D%22M566%20232c22%2042%2030%2084%2030%20124%22%20fill%3D%22none%22%20stroke%3D%22%23ff7a5c%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.75%22/%3E%0A%20%20%3C%21--%20neck%20%26%20face%20--%3E%0A%20%20%3Cpath%20d%3D%22M340%20560h88v96c0%2026-88%2026-88%200z%22%20fill%3D%22%23e9c9b2%22/%3E%0A%20%20%3Cpath%20d%3D%22M384%20250c-86%200-148%2066-148%20156%200%2062%2030%20118%2074%20148%2024%2016%2050%2024%2074%2024s50-8%2074-24c44-30%2074-86%2074-148%200-90-62-156-148-156z%22%20fill%3D%22%23f4dcc8%22/%3E%0A%20%20%3C%21--%20bangs%20--%3E%0A%20%20%3Cpath%20d%3D%22M236%20400c-4-110%2062-186%20148-186s152%2076%20148%20186c-14-40-34-64-52-72%206%2026%204%2048-6%2066-16-40-38-62-58-70%204%2022%200%2042-10%2058-18-36-42-54-64-58-30%2010-58%2040-72%2082-12-16-18-38-14-62-18%2012-32%2032-20%2056z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M262%20330c20-46%2056-76%2096-84%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3Cpath%20d%3D%22M506%20330c-18-44-52-74-92-84%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3C%21--%20side%20locks%20--%3E%0A%20%20%3Cpath%20d%3D%22M236%20396c-8%2060-2%20120%2014%20168%2010%2030%204%2060-10%2084%2026-8%2044-34%2046-66%204-58-14-120-12-186z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M532%20396c8%2060%202%20120-14%20168-10%2030-4%2060%2010%2084-26-8-44-34-46-66-4-58%2014-120%2012-186z%22%20fill%3D%22url%28%23hair%29%22/%3E%0A%20%20%3C%21--%20eyes%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cpath%20d%3D%22M292%20452c14-14%2040-14%2054%200-14%2020-40%2020-54%200z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22319%22%20cy%3D%22452%22%20r%3D%2213%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22319%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23241a10%22/%3E%3Ccircle%20cx%3D%22323%22%20cy%3D%22447%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M288%20448c16-16%2044-16%2060%200%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M422%20452c14-14%2040-14%2054%200-14%2020-40%2020-54%200z%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22449%22%20cy%3D%22452%22%20r%3D%2213%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22449%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23241a10%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22447%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M418%20448c16-16%2044-16%2060%200%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M290%20424c16-10%2038-10%2054-2M424%20422c16-8%2038-8%2054%202%22%20fill%3D%22none%22%20stroke%3D%22%2314131b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cpath%20d%3D%22M380%20492c4%206%204%2012%200%2016%22%20fill%3D%22none%22%20stroke%3D%22%23d9a98c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M362%20536c14%208%2030%208%2044%200%22%20fill%3D%22none%22%20stroke%3D%22%23b06a5a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M276%20496c10%206%2022%208%2032%206M460%20502c10%202%2022%200%2032-6%22%20stroke%3D%22%23f0b9a0%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%20fill%3D%22none%22/%3E%0A%20%20%3C%21--%20earring%20--%3E%0A%20%20%3Cpath%20d%3D%22M244%20500v26m-8-14h16%22%20stroke%3D%22%23c9cdd8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20body%3A%20cardigan%20%2B%20blue%20top%20--%3E%0A%20%20%3Cpath%20d%3D%22M384%20640c-130%200-224%2074-244%20190-8%2048-12%20110-12%20194h512c0-84-4-146-12-194-20-116-114-190-244-190z%22%20fill%3D%22url%28%23cardi%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M318%20662c20%2040%2044%2062%2066%2062s46-22%2066-62c-20-14-42-20-66-20s-46%206-66%2020z%22%20fill%3D%22%23a9c6e8%22/%3E%0A%20%20%3Cpath%20d%3D%22M318%20662c20%2040%2044%2062%2066%2062s46-22%2066-62%22%20fill%3D%22none%22%20stroke%3D%22%237fa3cf%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Cpath%20d%3D%22M384%20724v300%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Cpath%20d%3D%22M340%20760c14%2010%2030%2010%2044%200M340%20820c14%2010%2030%2010%2044%200%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%0A%20%20%3Cpath%20d%3D%22M150%20856c30-60%2070-96%20120-112M618%20856c-30-60-70-96-120-112%22%20stroke%3D%22%23b8ab92%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20opacity%3D%22.7%22/%3E%0A%20%20%3C%21--%20black%20cat%20on%20shoulder%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cpath%20d%3D%22M196%20700c-30%200-52%2022-52%2052%200%2040%2024%2066%2052%2066s52-26%2052-66c0-30-22-52-52-52z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M158%20668l-10-34%2030%2016zM234%20668l10-34-30%2016z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22676%22%20r%3D%2240%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20640l-8-26%2024%2012zM236%20640l8-26-24%2012z%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22674%22%20r%3D%228%22%20fill%3D%22%23e8a33d%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22674%22%20r%3D%228%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22674%22%20r%3D%223.5%22%20fill%3D%22%230c0b12%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22674%22%20r%3D%223.5%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M192%20688c3%203%205%203%208%200%22%20stroke%3D%22%23f4dcc8%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M160%20706c22%2012%2050%2012%2072%200%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20fill%3D%22none%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22716%22%20r%3D%226%22%20fill%3D%22%23c9cdd8%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M244%20740c26%208%2040%2028%2036%2052%22%20stroke%3D%22%230c0b12%22%20stroke-width%3D%2214%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20660c-6%2014-6%2030%200%2044%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E" alt="伙伴角色半身像" loading="lazy" width="768" height="1024" style="object-fit:cover;object-position:top;max-height:380px">
+      <div class="hit-cat"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22fur%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a1826%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3C%21--%20tail%20--%3E%0A%20%20%3Cpath%20d%3D%22M368%20420c70-10%2096-60%2078-108-10-26-36-40-60-34%22%20fill%3D%22none%22%20stroke%3D%22url%28%23fur%29%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M446%20312c-10-26-36-40-60-34%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3C%21--%20body%20--%3E%0A%20%20%3Cpath%20d%3D%22M256%20220c-84%200-140%2062-140%20150%200%2060%2030%20100%2076%20112h128c46-12%2076-52%2076-112%200-88-56-150-140-150z%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M120%20370c0%2060%2030%20100%2076%20112%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22/%3E%0A%20%20%3Cpath%20d%3D%22M392%20370c0%2060-30%20100-76%20112%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3C%21--%20front%20paws%20--%3E%0A%20%20%3Cellipse%20cx%3D%22216%22%20cy%3D%22478%22%20rx%3D%2234%22%20ry%3D%2218%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%3Cellipse%20cx%3D%22296%22%20cy%3D%22478%22%20rx%3D%2234%22%20ry%3D%2218%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%3Cpath%20d%3D%22M204%20470v14M216%20468v16M228%20470v14M284%20470v14M296%20468v16M308%20470v14%22%20stroke%3D%22%232a2736%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20head%20--%3E%0A%20%20%3Cpath%20d%3D%22M160%20120l-22-72%2066%2034zM352%20120l22-72-66%2034z%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M150%2062l-8-22%2022%2012zM362%2062l8-22-22%2012z%22%20fill%3D%22%23f43d3f%22%20opacity%3D%22.7%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22160%22%20r%3D%22108%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M152%20130c-6%2020-6%2044%202%2064%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%0A%20%20%3Cpath%20d%3D%22M360%20130c6%2020%206%2044-2%2064%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3C%21--%20eyes%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22212%22%20cy%3D%22156%22%20rx%3D%2226%22%20ry%3D%2230%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22156%22%20rx%3D%2226%22%20ry%3D%2230%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22212%22%20cy%3D%22156%22%20rx%3D%229%22%20ry%3D%2224%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22156%22%20rx%3D%229%22%20ry%3D%2224%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22142%22%20r%3D%226%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22308%22%20cy%3D%22142%22%20r%3D%226%22%20fill%3D%22%23fff%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20nose%20%26%20mouth%20--%3E%0A%20%20%3Cpath%20d%3D%22M248%20196h16l-8%2010z%22%20fill%3D%22%23f4dcc8%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%20206c0%208-8%2014-16%2012M256%20206c0%208%208%2014%2016%2012%22%20fill%3D%22none%22%20stroke%3D%22%23f4dcc8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20whiskers%20--%3E%0A%20%20%3Cg%20stroke%3D%22%23918f9e%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20180l-56-8M152%20196l-52%2010M362%20180l56-8M360%20196l52%2010%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20collar%20--%3E%0A%20%20%3Cpath%20d%3D%22M164%20244c56%2030%20128%2030%20184%200%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22268%22%20r%3D%2214%22%20fill%3D%22%23c9cdd8%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22268%22%20r%3D%225%22%20fill%3D%22%230c0b12%22/%3E%0A%3C/svg%3E" alt="黑猫吉祥物" loading="lazy" width="512" height="512"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section s-b" id="faq">
+  <div class="wrap">
+    <div class="sec-head" style="grid-template-columns:1fr;text-align:left">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Demo 收费吗？已有订阅能接入吗？<span class="plus">+</span></summary>
+        <div class="answer">软件本体免费开源。你可以把已有的模型订阅直接接进来，按原有计费使用；团队治理服务按需付费。</div>
+      </details>
+      <details class="faq-item">
+        <summary>可以连接本地模型吗？<span class="plus">+</span></summary>
+        <div class="answer">可以。通过标准协议接入本地推理服务，数据不出内网。</div>
+      </details>
+      <details class="faq-item">
+        <summary>我的代码、文件和对话会发送到哪里？<span class="plus">+</span></summary>
+        <div class="answer">默认只在你选择的模型服务商之间传输；可配置完全本地模式，所有数据留在本机。</div>
+      </details>
+      <details class="faq-item">
+        <summary>技能和插件市场已经能用了么？<span class="plus">+</span></summary>
+        <div class="answer">已上线。你可以安装社区技能，也可以把自己的方法打包分享。</div>
+      </details>
+      <details class="faq-item">
+        <summary>团队和企业现在怎么申请？<span class="plus">+</span></summary>
+        <div class="answer">通过上方「预约演示」联系我们，示例流程仅作演示。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap foot-row">
+    <a href="#open">GitHub</a><a href="#experience">文档</a><a href="#harness">更新日志</a><a href="#faq">用户协议</a><a href="#faq">隐私政策</a>
+    <button class="theme-toggle" id="themeToggle" type="button">◐ 翻转纸墨</button>
+    <span class="legal">© 2026 Demo Lab · 测试备案号 00000000000000</span>
+  </div>
+  <div class="foot-word" aria-hidden="true">
+    <span>DEMO</span>
+    <div class="footer-cat io-reveal-cat"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22fur%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a1826%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3C%21--%20tail%20--%3E%0A%20%20%3Cpath%20d%3D%22M368%20420c70-10%2096-60%2078-108-10-26-36-40-60-34%22%20fill%3D%22none%22%20stroke%3D%22url%28%23fur%29%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M446%20312c-10-26-36-40-60-34%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3C%21--%20body%20--%3E%0A%20%20%3Cpath%20d%3D%22M256%20220c-84%200-140%2062-140%20150%200%2060%2030%20100%2076%20112h128c46-12%2076-52%2076-112%200-88-56-150-140-150z%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M120%20370c0%2060%2030%20100%2076%20112%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22/%3E%0A%20%20%3Cpath%20d%3D%22M392%20370c0%2060-30%20100-76%20112%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3C%21--%20front%20paws%20--%3E%0A%20%20%3Cellipse%20cx%3D%22216%22%20cy%3D%22478%22%20rx%3D%2234%22%20ry%3D%2218%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%3Cellipse%20cx%3D%22296%22%20cy%3D%22478%22%20rx%3D%2234%22%20ry%3D%2218%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%3Cpath%20d%3D%22M204%20470v14M216%20468v16M228%20470v14M284%20470v14M296%20468v16M308%20470v14%22%20stroke%3D%22%232a2736%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20head%20--%3E%0A%20%20%3Cpath%20d%3D%22M160%20120l-22-72%2066%2034zM352%20120l22-72-66%2034z%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M150%2062l-8-22%2022%2012zM362%2062l8-22-22%2012z%22%20fill%3D%22%23f43d3f%22%20opacity%3D%22.7%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22160%22%20r%3D%22108%22%20fill%3D%22url%28%23fur%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M152%20130c-6%2020-6%2044%202%2064%22%20fill%3D%22none%22%20stroke%3D%22%234a7de0%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%0A%20%20%3Cpath%20d%3D%22M360%20130c6%2020%206%2044-2%2064%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%0A%20%20%3C%21--%20eyes%20--%3E%0A%20%20%3Cg%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22212%22%20cy%3D%22156%22%20rx%3D%2226%22%20ry%3D%2230%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22156%22%20rx%3D%2226%22%20ry%3D%2230%22%20fill%3D%22%23e8a33d%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22212%22%20cy%3D%22156%22%20rx%3D%229%22%20ry%3D%2224%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22156%22%20rx%3D%229%22%20ry%3D%2224%22%20fill%3D%22%230c0b12%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22142%22%20r%3D%226%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22308%22%20cy%3D%22142%22%20r%3D%226%22%20fill%3D%22%23fff%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20nose%20%26%20mouth%20--%3E%0A%20%20%3Cpath%20d%3D%22M248%20196h16l-8%2010z%22%20fill%3D%22%23f4dcc8%22/%3E%0A%20%20%3Cpath%20d%3D%22M256%20206c0%208-8%2014-16%2012M256%20206c0%208%208%2014%2016%2012%22%20fill%3D%22none%22%20stroke%3D%22%23f4dcc8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3C%21--%20whiskers%20--%3E%0A%20%20%3Cg%20stroke%3D%22%23918f9e%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20180l-56-8M152%20196l-52%2010M362%20180l56-8M360%20196l52%2010%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20collar%20--%3E%0A%20%20%3Cpath%20d%3D%22M164%20244c56%2030%20128%2030%20184%200%22%20fill%3D%22none%22%20stroke%3D%22%23f43d3f%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22268%22%20r%3D%2214%22%20fill%3D%22%23c9cdd8%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22268%22%20r%3D%225%22%20fill%3D%22%230c0b12%22/%3E%0A%3C/svg%3E" alt="黑猫吉祥物" loading="lazy" width="512" height="512"></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.getElementById('siteHeader'),lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(y>80&&y>lastY+4){header.classList.add('nav-hidden');}
+    else if(y<lastY-4||y<=80){header.classList.remove('nav-hidden');}
+    lastY=y;
+  },{passive:true});
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.io-reveal').forEach(function(el){io.observe(el);});
+
+  var cat=document.querySelector('.footer-cat');
+  var catIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){cat.classList.add('in');catIO.unobserve(cat);}
+    });
+  },{threshold:.1});
+  catIO.observe(cat);
+
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var html=document.documentElement;
+    html.dataset.theme=html.dataset.theme==='dark'?'light':'dark';
+  });
+})();
+</script>
+</body>
+</html>
