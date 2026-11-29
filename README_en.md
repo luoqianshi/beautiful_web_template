@@ -98,6 +98,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > A hyper-realistic 3D aesthetic simulating soft, inflatable clay objects with multi-layered shadow stacks, vibrant candy-store colors, tactile micro-interactions, and organic floating ambient elements that create a premium, playful digital toy experience.
 
+### [Coze Serif Cream](./templates/Coze-Serif-Cream/)
+
+<p>
+  <img src="./assets/screenshots/Coze-Serif-Cream-01-serif-hero.png" width="32.5%" alt="Coze Serif Cream — slide 01" />
+  <img src="./assets/screenshots/Coze-Serif-Cream-02-agent-demo.png" width="32.5%" alt="Coze Serif Cream — slide 02" />
+  <img src="./assets/screenshots/Coze-Serif-Cream-03-aurora-cta.png" width="32.5%" alt="Coze Serif Cream — slide 03" />
+</p>
+
+> A warm-paper workplace AI landing style with alternating cream sections, negative-tracked serif display headlines and a seven-color badge avatar row. A self-playing agent session demo and scroll-lit focus lines carry the motion narrative, black pill buttons run throughout, and a cinematic dark aurora finale with glass buttons closes the page. Light/dark themes.
+
 ### [Cyberpunk](./templates/Cyberpunk/)
 
 <p>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo 伙伴 — Coze Serif Cream 组件库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-page:#FAFAF9; --bg-cream:#F0EFE7; --bg-card:#F7F6F2; --bg-aside:#EEECE6;
+  --surface:#FFFFFF; --ink:#1C1917; --ink-button:#171715; --ink-hover:#242421;
+  --text-body:#242421; --text-secondary:#4F4E4A; --text-muted:#78716C; --text-faint:#87847C;
+  --border:#E7E5E4; --border-warm:#DCDAD4; --border-black-9:rgba(0,0,0,.09);
+  --media-sage:#E9EEE9; --media-sage-deep:#DFE9DC; --media-blue:#E5ECF3; --media-pink:#F4E4EA; --media-warm:#EEECE8;
+  --success:#397357; --success-bg:#DCFCE7;
+  --ring-pink:#F55787; --ring-lavender:#AAA6C8; --ring-tan:#D7B982; --ring-sage:#A7B6AA;
+  --ring-ink:#171717; --ring-orange:#D97745; --ring-slate:#4D5B65;
+  --dark-line:rgba(255,255,255,.12); --glass-bg:rgba(255,255,255,.24);
+  --btn-primary-bg:#171715; --btn-primary-fg:#FAFAF9; --btn-primary-hover:#242421;
+  --btn-secondary-bg:#FFFFFF; --btn-secondary-fg:#242421;
+  --ghost-hover:rgba(0,0,0,.045); --ghost-active:rgba(0,0,0,.08);
+  --r-pill:9999px; --r-xl:24px; --r-lg:16px; --r-md:13px; --r-sm:8px; --r-xs:6px;
+  --shadow-card:0 24px 60px rgba(75,69,62,.09);
+  --shadow-media:0 22px 55px rgba(74,68,61,.09);
+  --shadow-button:0 10px 24px rgba(17,17,15,.16), inset 0 1px 0 rgba(255,255,255,.16);
+  --shadow-pill-white:inset 0 0 0 1px #DCDAD4, inset 0 1px 0 #FFFFFF, 0 5px 14px rgba(17,17,15,.055);
+  --shadow-sm:0 3px 9px rgba(66,61,55,.06);
+  --shadow-lift:0 12px 30px rgba(54,49,44,.16);
+  --font-serif:"Noto Serif SC","Source Han Serif CN","Songti SC","SimSun",serif;
+  --font-sans:-apple-system,"PingFang SC","Microsoft YaHei",Arial,Helvetica,sans-serif;
+  --font-mono:"Geist Mono","JetBrains Mono",Consolas,monospace;
+  --ease-std:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(0,0,.2,1);
+  --ease-spring:cubic-bezier(.22,1,.36,1); --ease-enter:cubic-bezier(.16,1,.3,1);
+  --t-fast:.15s; --t-btn:.2s; --t-focus:.5s;
+  --container:1280px;
+}
+html[data-theme="dark"]{
+  --bg-page:#171715; --bg-cream:#201F1C; --bg-card:#262521; --bg-aside:#242320;
+  --surface:#2C2B27; --ink:#FAFAF9; --ink-button:#FAFAF9; --ink-hover:#E7E5E4;
+  --text-body:#E7E5E4; --text-secondary:#B8B2AA; --text-muted:#97918A; --text-faint:#87847C;
+  --border:rgba(255,255,255,.1); --border-warm:rgba(255,255,255,.16); --border-black-9:rgba(255,255,255,.12);
+  --media-sage:#2A322C; --media-sage-deep:#253028; --media-blue:#272E36; --media-pink:#342A30; --media-warm:#2B2A26;
+  --success:#7FBF9E; --success-bg:rgba(57,115,87,.25);
+  --btn-primary-bg:#FAFAF9; --btn-primary-fg:#171715; --btn-primary-hover:#E7E5E4;
+  --btn-secondary-bg:transparent; --btn-secondary-fg:#E7E5E4;
+  --ghost-hover:rgba(255,255,255,.06); --ghost-active:rgba(255,255,255,.1);
+  --shadow-card:0 24px 60px rgba(0,0,0,.4);
+  --shadow-media:0 22px 55px rgba(0,0,0,.35);
+  --shadow-button:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  --shadow-pill-white:inset 0 0 0 1px rgba(255,255,255,.18), 0 5px 14px rgba(0,0,0,.3);
+  --shadow-sm:0 3px 9px rgba(0,0,0,.3);
+  --shadow-lift:0 12px 30px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg-page);color:var(--text-body);font-size:16px;line-height:1.5;transition:background-color .3s var(--ease-std),color .3s var(--ease-std)}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:var(--container);margin:0 auto;padding:0 40px}
+.serif{font-family:var(--font-serif);font-weight:600;color:var(--ink)}
+.mono{font-family:var(--font-mono)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;z-index:49;height:72px;width:100%;background:var(--bg-page);transition:background-color .3s var(--ease-std)}
+.nav-inner{max-width:var(--container);margin:0 auto;height:100%;padding:0 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;color:var(--ink)}
+.logo-mark{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#F55787,#8B5CF6);display:flex;align-items:center;justify-content:center}
+.nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-body);padding:10px 16px;border-radius:var(--r-pill);transition:background-color var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std)}
+.nav-links a:hover{background:var(--ghost-hover);color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:500;line-height:20px;padding:12px 24px;border-radius:var(--r-pill);transition:background-color var(--t-btn) var(--ease-out),box-shadow var(--t-btn) var(--ease-out),transform var(--t-btn) var(--ease-out),color var(--t-fast) var(--ease-std)}
+.btn:active{transform:scale(.98)}
+.btn .arr{transition:transform var(--t-btn) var(--ease-out)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:var(--shadow-button)}
+.btn-primary:hover{background:var(--btn-primary-hover)}
+.btn-secondary{background:var(--btn-secondary-bg);color:var(--btn-secondary-fg);box-shadow:var(--shadow-pill-white)}
+.btn-secondary:hover{background:var(--ghost-hover)}
+.btn-ghost{background:transparent;color:var(--text-body);padding:10px 16px}
+.btn-ghost:hover{background:var(--ghost-hover)}
+.btn-ghost:active{background:var(--ghost-active)}
+.btn-outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--border-warm)}
+.btn-outline:hover{background:var(--ghost-hover)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn-glass{background:var(--glass-bg);color:#fff;box-shadow:inset 0 0 0 1px var(--dark-line);backdrop-filter:blur(6px)}
+.btn-glass:hover{background:rgba(255,255,255,.34)}
+.btn-white{background:#fff;color:#171715;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.btn-white:hover{background:#E7E5E4}
+
+/* ---------- hero ---------- */
+.hero{padding:164px 40px 112px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.avatar-row{display:flex;margin-bottom:36px}
+.avatar{width:56px;height:56px;border-radius:50%;border:3px solid;background:var(--surface);display:flex;align-items:center;justify-content:center;margin-right:-12px;box-shadow:var(--shadow-sm)}
+.avatar:last-child{margin-right:0}
+.hero h1{font-size:58px;line-height:1.06;letter-spacing:-3.2px}
+.hero .sub{margin-top:20px;max-width:820px;font-size:20px;line-height:32px;letter-spacing:-.2px;color:var(--text-secondary)}
+.hero-cta{margin-top:32px;display:flex;gap:12px;justify-content:center}
+.hero-note{margin-top:20px;font-size:13px;color:var(--text-muted)}
+.hero-link{margin-top:10px;font-size:13px;color:var(--text-faint)}
+.hero-link a{color:var(--text-secondary);font-weight:500}
+.hero-link a:hover{color:var(--ink)}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0}
+.section.cream{background:var(--bg-cream)}
+.section-head h2{font-size:48px;line-height:1.1;letter-spacing:-2.6px}
+.section-head .sub{margin-top:16px;font-size:16px;color:var(--text-secondary);max-width:820px}
+.section-head.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.section-head .sub .mono{font-weight:500;color:var(--ink)}
+
+/* ---------- agent demo ---------- */
+.demo-card{margin-top:48px;display:flex;border-radius:var(--r-xl);border:1px solid var(--border-black-9);background:var(--bg-card);box-shadow:var(--shadow-card);overflow:hidden;min-height:560px}
+.demo-aside{width:300px;flex-shrink:0;background:var(--bg-aside);border-right:1px solid var(--border-black-9);padding:20px 16px;display:flex;flex-direction:column;gap:6px}
+.demo-aside .aside-title{font-size:12px;font-weight:500;color:var(--text-muted);padding:4px 12px 8px}
+.session-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);font-size:13px;color:var(--text-secondary);transition:background-color var(--t-fast) var(--ease-std)}
+.session-item:hover{background:var(--ghost-hover)}
+.session-item.active{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:var(--shadow-sm)}
+.session-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+.demo-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.demo-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border-black-9);font-size:14px;font-weight:500;color:var(--ink)}
+.demo-feed-window{flex:1;overflow:hidden;padding:24px;position:relative}
+.demo-feed{display:flex;flex-direction:column;gap:12px}
+.demo-feed.shift{animation:feed-shift .62s var(--ease-spring)}
+@keyframes feed-shift{from{transform:translateY(0)}to{transform:translateY(-72px)}}
+.msg{max-width:88%;border-radius:10px;padding:12px 16px;font-size:14px;line-height:21px;box-shadow:var(--shadow-sm)}
+.msg.user{align-self:flex-end;background:var(--media-sage);color:var(--text-body)}
+.msg.agent{align-self:flex-start;background:var(--surface);border:1px solid var(--border-black-9)}
+.msg .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px}
+.progress-card{border:1px solid var(--border-black-9);border-radius:var(--r-lg);background:var(--surface);padding:14px 16px;font-size:13px}
+.progress-card.enter{animation:session-enter .52s var(--ease-enter)}
+.progress-row{display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--text-secondary)}
+.progress-row.done{color:var(--success)}
+.spinner{animation:spin 1s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes session-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.file-chip{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 12px;border-radius:var(--r-sm);background:var(--bg-card);border:1px solid var(--border-black-9);font-size:12px;color:var(--text-secondary)}
+.demo-inputbar{margin:0 24px 24px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--border-warm);font-size:13px;color:var(--text-faint)}
+
+/* ---------- workstation mockup ---------- */
+.workstation{margin:48px auto 0;max-width:980px;border-radius:var(--r-lg);border:1px solid var(--border-black-9);background:var(--surface);box-shadow:var(--shadow-media);overflow:hidden}
+.ws-chrome{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg-card)}
+.ws-dot{width:10px;height:10px;border-radius:50%}
+.ws-body{display:flex;min-height:340px}
+.ws-side{width:220px;flex-shrink:0;border-right:1px solid var(--border);padding:16px 12px;background:var(--bg-card);display:flex;flex-direction:column;gap:4px}
+.ws-main{flex:1;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ws-task{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--bg-card);border:1px solid var(--border);font-size:13px}
+.ws-task .badge-ok{margin-left:auto}
+.ws-panel{border-radius:var(--r-md);background:var(--media-sage);padding:16px;font-size:13px;color:var(--text-secondary)}
+
+/* ---------- feature cards ---------- */
+.feature-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature-card{border-radius:var(--r-lg);border:1px solid var(--border-black-9);background:var(--bg-card);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow var(--t-btn) var(--ease-out),transform var(--t-btn) var(--ease-out)}
+.feature-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)}
+.feature-text{padding:28px 28px 24px}
+.feature-text h3{font-size:21px;font-weight:500;letter-spacing:-.35px;line-height:28px;color:var(--ink)}
+.feature-text p{margin-top:10px;font-size:15px;line-height:24px;letter-spacing:-.2px;color:var(--text-secondary)}
+.feature-media{flex:1;min-height:280px;padding:24px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.feature-media.warm{background:var(--media-warm)}
+.feature-media.blue{background:var(--media-blue)}
+.feature-media.sage{background:var(--media-sage)}
+.phone{width:230px;border-radius:28px 28px 0 0;background:var(--surface);border:6px solid #171715;border-bottom:none;padding:14px 12px 0;box-shadow:var(--shadow-media)}
+.phone .notch{width:80px;height:16px;border-radius:var(--r-pill);background:#171715;margin:0 auto 12px}
+.phone .p-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.phone .p-bubble{border-radius:10px;padding:8px 10px;font-size:11px;line-height:16px;background:var(--bg-card);color:var(--text-secondary)}
+.phone .p-bubble.green{background:var(--media-sage)}
+.mini-avatar{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff}
+.cloud-ui{width:100%;max-width:300px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow-media);padding:16px;font-size:12px}
+.cloud-ui .c-head{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);font-size:13px}
+.cloud-file{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary)}
+.cloud-file.hl{background:var(--media-sage);border-color:var(--media-sage-deep)}
+.schedule-ui{width:100%;max-width:300px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow-media);padding:16px;font-size:12px}
+.sched-head{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+.sched-grid{margin-top:12px;display:grid;grid-template-columns:40px 1fr;gap:6px;font-size:10px;color:var(--text-faint)}
+.sched-slot{border-radius:var(--r-xs);background:var(--bg-card);padding:6px 8px}
+.sched-slot.on{background:var(--media-sage-deep);color:var(--success)}
+
+/* ---------- focus / mobile ---------- */
+.mobile-grid{margin-top:48px;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.mobile-stage{border-radius:var(--r-lg);background:var(--media-warm);padding:40px;display:flex;gap:32px;align-items:center;justify-content:center;border:1px solid var(--border-black-9)}
+.focus-lines{display:flex;flex-direction:column;gap:14px;max-width:260px}
+.focus-line{font-size:15px;line-height:24px;color:var(--text-body);opacity:.35;transition:opacity var(--t-focus) var(--ease-std)}
+.focus-line.lit{opacity:1}
+.focus-line.dim-2{opacity:.55}
+.integrations{border-radius:var(--r-lg);background:var(--bg-card);border:1px solid var(--border-black-9);padding:24px;display:flex;flex-direction:column;gap:12px}
+.int-card{border-radius:var(--r-md);background:var(--surface);border:1px solid var(--border);padding:12px 14px;font-size:12px;color:var(--text-secondary);display:flex;gap:10px;align-items:flex-start}
+.int-icon{width:28px;height:28px;border-radius:var(--r-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+
+/* ---------- plans ---------- */
+.plan-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan-card{border-radius:var(--r-lg);border:1px solid var(--border-black-9);background:var(--surface);padding:28px;display:flex;flex-direction:column;transition:box-shadow var(--t-btn) var(--ease-out)}
+.plan-card:hover{box-shadow:var(--shadow-lift)}
+.plan-card h3{font-size:24px;font-weight:600;letter-spacing:-.6px;line-height:36px;color:var(--ink)}
+.plan-card .plan-sub{margin-top:6px;font-size:14px;color:var(--text-muted);min-height:42px}
+.plan-avatars{display:flex;margin:18px 0 14px}
+.plan-avatars .mini-avatar{width:28px;height:28px;margin-right:-8px;border:2px solid var(--surface);font-size:10px}
+.plan-banner{border-radius:10px;padding:16px;font-family:var(--font-serif);font-weight:600;font-size:18px;color:var(--ink)}
+.plan-banner.pink{background:var(--media-pink)}
+.plan-banner.gray{background:var(--media-warm)}
+.plan-banner .small{display:block;margin-top:4px;font-family:var(--font-sans);font-weight:400;font-size:12px;color:var(--text-muted)}
+.plan-list{list-style:none;margin:18px 0 24px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-secondary)}
+.plan-list li{display:flex;gap:8px;align-items:flex-start}
+.plan-list .tick{color:var(--success);flex-shrink:0}
+.plan-card .btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- components showcase ---------- */
+.comp-grid{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.comp-box{border-radius:var(--r-lg);border:1px solid var(--border-black-9);background:var(--bg-card);padding:28px}
+.comp-box h3{font-size:14px;font-weight:600;color:var(--text-muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:20px}
+.comp-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.comp-row + .comp-row{margin-top:16px}
+.input{width:100%;padding:12px 16px;font-size:14px;font-family:inherit;color:var(--text-body);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);outline:none;transition:border-color var(--t-fast) var(--ease-std),box-shadow var(--t-fast) var(--ease-std)}
+.input::placeholder{color:var(--text-faint)}
+.input:focus{border-color:var(--text-muted);box-shadow:0 0 0 2px var(--ghost-active)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:500}
+.tag.ok{background:var(--success-bg);color:var(--success)}
+.tag.neutral{background:var(--ghost-hover);color:var(--text-secondary)}
+.tag.pink{background:var(--media-pink);color:#B03A67}
+.tag.blue{background:var(--media-blue);color:#3D5A73}
+html[data-theme="dark"] .tag.pink{color:#E8A8C4}
+html[data-theme="dark"] .tag.blue{color:#A8C4DC}
+
+/* ---------- dark stage ---------- */
+.dark-stage{background:#171715;color:#fff;position:relative;overflow:hidden}
+.aurora{position:relative;padding:120px 40px 96px;text-align:center;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid var(--dark-line);
+  background:
+ radial-gradient(120% 90% at 85% 15%, rgba(217,119,69,.5), transparent 55%),
+ radial-gradient(100% 80% at 72% 85%, rgba(178,58,48,.42), transparent 60%),
+ radial-gradient(90% 70% at 25% 25%, rgba(62,138,148,.38), transparent 55%),
+ linear-gradient(115deg,#0d0f10 0%,#171715 45%,#241a14 100%)}
+.aurora-img{position:absolute;inset:0;background-image:var(--aurora-url);background-size:cover;background-position:center;opacity:.9}
+.aurora > *{position:relative}
+.aurora .logo{color:#fff;justify-content:center;margin-bottom:28px}
+.aurora h2{font-family:var(--font-serif);font-weight:600;font-size:58px;line-height:1.1;letter-spacing:-3.2px;color:#fff}
+.aurora-cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.footer{padding:44px 0 0}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:16px}
+.footer-brand .slogan{font-size:13px;color:rgba(255,255,255,.58)}
+.socials{display:flex;gap:10px}
+.social{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;transition:background-color var(--t-fast) var(--ease-std)}
+.social:hover{background:rgba(255,255,255,.16)}
+.footer-links{display:flex;gap:28px;font-size:13px;color:rgba(255,255,255,.7)}
+.footer-links a:hover{color:#fff}
+.footer-links .col-title{color:rgba(255,255,255,.4);margin-right:4px}
+.footer-legal{border-top:1px solid var(--dark-line);padding:24px 0 32px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:12px;color:rgba(255,255,255,.4)}
+.theme-toggle{position:fixed;right:24px;bottom:24px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:var(--shadow-button);display:flex;align-items:center;justify-content:center;transition:background-color var(--t-btn) var(--ease-out)}
+.theme-toggle:hover{background:var(--btn-primary-hover)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease-std),transform .5s var(--ease-std)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .demo-aside{display:none}
+  .feature-grid,.plan-grid{grid-template-columns:repeat(2,1fr)}
+  .mobile-grid{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:1fr}
+  .hero h1{font-size:46px;letter-spacing:-2.4px}
+  .section-head h2{font-size:40px;letter-spacing:-2px}
+  .aurora h2{font-size:44px;letter-spacing:-2.2px}
+}
+@media (max-width:768px){
+  .container{padding:0 20px}
+  .nav-inner{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:128px 20px 72px}
+  .hero h1{font-size:36px;letter-spacing:-1.8px}
+  .hero .sub{font-size:16px;line-height:26px}
+  .hero-cta{flex-direction:column;width:100%;max-width:520px}
+  .hero-cta .btn{width:100%}
+  .avatar{width:44px;height:44px;margin-right:-10px}
+  .section{padding:56px 0}
+  .section-head h2{font-size:32px;letter-spacing:-1.6px}
+  .feature-grid,.plan-grid{grid-template-columns:1fr}
+  .mobile-stage{flex-direction:column;padding:28px}
+  .ws-side{display:none}
+  .aurora{padding:80px 20px 64px}
+  .aurora h2{font-size:32px;letter-spacing:-1.6px}
+  .footer-top{flex-direction:column;align-items:flex-start}
+  .footer-links{flex-wrap:wrap;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .focus-line{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 11c2-1 3-4 3-6 2 1 5 3 7 2-1 3-4 6-7 6-1 0-2-1-3-2z" fill="#fff"/></svg></span>
+      Demo 伙伴
+    </a>
+    <nav class="nav-links">
+      <a href="#plans">团队版</a><a href="#plans">企业版</a><a href="#plans">定价</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#cta">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 13h4"/></svg>
+      下载 Demo
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="avatar-row" aria-hidden="true">
+    <span class="avatar" style="border-color:var(--ring-pink);background:#FBD3E0"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="7" y="8" width="3" height="8" rx="1.5" fill="#171715"/><rect x="14" y="8" width="3" height="8" rx="1.5" fill="#171715"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-lavender);background:#DDD9EE"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="9" cy="11" r="2" fill="#171715"/><circle cx="15" cy="11" r="2" fill="#171715"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-tan);background:#EFDDBB"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M11 8l-4 4 4 4M17 8l-4 4 4 4" stroke="#171715" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-sage);background:#DDE5DD"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="8" y="9" width="2.5" height="6" rx="1.2" fill="#171715"/><rect x="13.5" y="9" width="2.5" height="6" rx="1.2" fill="#171715"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-ink);background:#fff"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4" stroke="#4D7CFE" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-orange);background:#E08A54"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span class="avatar" style="border-color:var(--ring-slate);background:#39434C"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#E23B3B"/><circle cx="10" cy="10" r="1.4" fill="#171715"/><circle cx="14" cy="10" r="1.4" fill="#171715"/></svg></span>
+  </div>
+  <h1 class="serif">把任务交给 Demo<br>把时间还给创造</h1>
+  <p class="sub">告诉 Demo 伙伴你想完成什么。Agent 会带着资料和工具接手，把想法一步步做出来。</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#cta">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 13h4"/></svg>
+      下载桌面端 <span class="arr">→</span>
+    </a>
+    <a class="btn btn-secondary" href="#cta">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="6" height="12" rx="1.5"/><path d="M7.5 12h1"/></svg>
+      下载移动端 <span class="arr">→</span>
+    </a>
+  </div>
+  <p class="hero-note">支持 Windows、macOS、iOS 和 Android，多端数据实时同步</p>
+  <p class="hero-link">暂不下载&nbsp;&nbsp;<a href="#demo">使用网页版 →</a></p>
+</section>
+
+<section class="section cream" id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="serif">认识你的 Demo 同事</h2>
+      <p class="sub">已有 <span class="mono">1,284,506</span> 个 Demo Agent 正在工作，支持多种模型与领先的 Agent Harness，按任务所需灵活组合。</p>
+    </div>
+    <div class="demo-card reveal">
+      <aside class="demo-aside">
+        <div class="aside-title">会话列表</div>
+        <div class="session-item active"><span class="session-dot" style="background:var(--ring-pink)">D</span>新品上市方案整理</div>
+        <div class="session-item"><span class="session-dot" style="background:var(--ring-lavender)">D</span>竞品动态日报</div>
+        <div class="session-item"><span class="session-dot" style="background:var(--ring-tan)">D</span>季度数据复盘</div>
+        <div class="session-item"><span class="session-dot" style="background:var(--ring-sage)">D</span>官网改版草稿</div>
+        <div class="session-item"><span class="session-dot" style="background:var(--ring-slate)">D</span>播客脚本初稿</div>
+      </aside>
+      <div class="demo-main">
+        <div class="demo-topbar">
+          <span>新品上市方案整理</span>
+          <span class="tag ok">● 云端执行中</span>
+        </div>
+        <div class="demo-feed-window">
+          <div class="demo-feed" id="agentFeed">
+            <div class="msg user">帮我整理一份新品上市方案，参考云盘里的竞品资料。</div>
+            <div class="msg agent">
+              <div class="who"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>Demo Agent</div>
+              要求已理解。我先读取竞品资料，再补齐定价、渠道动作和传播趋势。
+              <div class="progress-card" id="progressCard">
+                <div class="progress-row done">✓ 竞品变化已整理</div>
+                <div class="progress-row done">✓ 方案框架已更新</div>
+                <div class="progress-row"><svg class="spinner" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>正在补充传播趋势…</div>
+              </div>
+              <span class="file-chip">📄 新品上市方案.pdf <span style="color:var(--success)">✓</span></span>
+            </div>
+            <div class="msg user">明早给我一份简明日报。</div>
+            <div class="msg agent">
+              <div class="who"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>Demo Agent</div>
+              已按日程自动开工，每天 23:30 整理当日动态。
+            </div>
+            <div class="msg user">把最终版同步到云盘。</div>
+            <div class="msg agent">
+              <div class="who"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>Demo Agent</div>
+              同步完成，所有设备均为最新版本。
+            </div>
+          </div>
+        </div>
+        <div class="demo-inputbar">＋&nbsp;&nbsp;按住说话…<span style="margin-left:auto">⌨</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <h2 class="serif">不止会想，还会动手做</h2>
+      <p class="sub">授权 Demo 使用的设备，为它配置云端环境，再配一台专属手机。文件、代码、网页和 App，都能力所能及地交付。</p>
+      <div style="margin-top:24px"><a class="btn btn-primary" href="#cta">下载桌面端 <span class="arr">→</span></a></div>
+    </div>
+    <div class="workstation reveal">
+      <div class="ws-chrome">
+        <span class="ws-dot" style="background:#F55787"></span><span class="ws-dot" style="background:#D7B982"></span><span class="ws-dot" style="background:#A7B6AA"></span>
+        <span style="margin-left:12px;font-size:12px;color:var(--text-muted)">Demo Workstation</span>
+      </div>
+      <div class="ws-body">
+        <div class="ws-side">
+          <div class="session-item active"><span class="session-dot" style="background:var(--ring-orange)">D</span>设备任务</div>
+          <div class="session-item"><span class="session-dot" style="background:var(--ring-sage)">D</span>云端环境</div>
+          <div class="session-item"><span class="session-dot" style="background:var(--ring-blue,#4D7CFE)">D</span>专属手机</div>
+        </div>
+        <div class="ws-main">
+          <div class="ws-task"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>整理下载文件夹并归档发票<span class="tag ok badge-ok">已完成</span></div>
+          <div class="ws-task"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>在浏览器中比价并生成表格<span class="tag ok badge-ok">已完成</span></div>
+          <div class="ws-task"><span class="mini-avatar" style="background:var(--ring-pink)">D</span>部署活动页到测试环境
+            <svg class="spinner" width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-left:auto"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="ws-panel">✓ 已交付 3 项结果 · 设备离线时任务在云端继续推进</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="serif">你可以离开，工作不会停</h2>
+      <p class="sub">手机随时续指令，云盘保管资料与成果。本地与云端无缝接力，Agent 24 小时持续跟进。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <div class="feature-text">
+          <h3>不在电脑前，也能继续指挥</h3>
+          <p>用手机追加指令、查看进度、接收成果，复杂工作始终在掌控中。</p>
+        </div>
+        <div class="feature-media warm">
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="p-row"><span class="mini-avatar" style="background:var(--ring-pink)">D</span><div class="p-bubble green">✓ 要求已理解<br>✓ 竞品变化已整理<br>✓ 方案更新完成</div></div>
+            <div class="p-row"><div class="p-bubble">已补充定价与渠道动作，并更新到方案中。</div></div>
+            <div class="p-row"><div class="p-bubble green">📄 新品上市方案.pdf · 刚刚更新</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-text">
+          <h3>一个云盘，连起所有工位</h3>
+          <p>资料、过程文件和最终成果自动同步，本地、云端和手机始终使用同一份内容。</p>
+        </div>
+        <div class="feature-media blue">
+          <div class="cloud-ui">
+            <div class="c-head">🗂 Demo 云盘 <span style="margin-left:auto;font-size:11px;color:var(--success)">✓ 同步完成</span></div>
+            <div class="cloud-file hl">📄 新品上市方案.pdf <span style="margin-left:auto;color:var(--success)">✓</span></div>
+            <div class="cloud-file">📊 竞品数据.xlsx</div>
+            <div class="cloud-file">🎬 发布视频.mp4</div>
+          </div>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-text">
+          <h3>到了时间，Agent 自己开工</h3>
+          <p>把任务放进日程，Agent 会在云端按时启动、持续推进。电脑和手机离线，也不耽误工作。</p>
+        </div>
+        <div class="feature-media sage">
+          <div class="schedule-ui">
+            <div class="sched-head">📅 整理今日竞品动态</div>
+            <div style="margin-top:4px;font-size:11px;color:var(--text-muted)">每天 23:30 自动启动</div>
+            <div class="sched-grid">
+              <span>20:00</span><span class="sched-slot">舆情检查</span>
+              <span>23:30</span><span class="sched-slot on">整理竞品动态 → 生成日报</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <h2 class="serif">工作在哪里发生，Agent 就在哪里</h2>
+      <p class="sub">打开 Demo App，让它进入你的聊天工具。会话、文件与通知，在你熟悉的地方继续。</p>
+    </div>
+    <div class="mobile-grid">
+      <div class="mobile-stage reveal">
+        <div class="focus-lines" id="focusLines">
+          <p class="focus-line">开会时，让 Demo 坐在旁边。</p>
+          <p class="focus-line dim-2">录音转写、要点整理、会后待办，一条消息交付。</p>
+          <p class="focus-line dim-2">通勤路上，用语音追加一句指令。</p>
+          <p class="focus-line dim-2">睡前收到的日报，是它按时完成的。</p>
+        </div>
+        <div class="phone" style="width:250px">
+          <div class="notch"></div>
+          <div class="p-row"><span class="mini-avatar" style="background:var(--ring-pink)">D</span><div class="p-bubble green">会议要点已整理，共 6 条待办。</div></div>
+          <div class="p-row"><div class="p-bubble">把第 3 条分给设计组。</div></div>
+          <div class="p-row"><span class="mini-avatar" style="background:var(--ring-pink)">D</span><div class="p-bubble">已分配，并设置了周五提醒。</div></div>
+        </div>
+      </div>
+      <div class="integrations reveal">
+        <div class="int-card"><span class="int-icon" style="background:#4D7CFE">聊</span>聊天工具集成：在群里 @Demo，直接领取任务结果。</div>
+        <div class="int-card"><span class="int-icon" style="background:#397357">邮</span>邮件集成：日报与周报自动发送到收件箱。</div>
+        <div class="int-card"><span class="int-icon" style="background:#D97745">盘</span>云盘集成：成果文件自动归档到指定目录。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="plans">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="serif">一个人可以开始，一群人可以走得更远</h2>
+      <p class="sub">无论个人创作、团队协作，还是企业级部署，Demo 伙伴都有合适的打开方式。</p>
+    </div>
+    <div class="plan-grid">
+      <article class="plan-card reveal">
+        <h3>个人使用</h3>
+        <p class="plan-sub">免配置起步，让 AI 同事立刻上岗。</p>
+        <div class="plan-avatars">
+          <span class="mini-avatar" style="background:var(--ring-pink)">D</span><span class="mini-avatar" style="background:var(--ring-lavender)">D</span><span class="mini-avatar" style="background:var(--ring-tan)">D</span>
+        </div>
+        <div class="plan-banner pink">随时开始<span class="small">一个人，也能有一支 AI 小队</span></div>
+        <ul class="plan-list">
+          <li><span class="tick">✓</span>多端同步，开箱即用</li>
+          <li><span class="tick">✓</span>每日免费额度</li>
+          <li><span class="tick">✓</span>云端日程与自动任务</li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="#cta">免费开始 <span class="arr">→</span></a>
+      </article>
+      <article class="plan-card reveal">
+        <h3>团队版</h3>
+        <p class="plan-sub">共享资料与 Agent，让协作发生在同一份上下文里。</p>
+        <div class="plan-avatars">
+          <span class="mini-avatar" style="background:var(--ring-sage)">D</span><span class="mini-avatar" style="background:var(--ring-orange)">D</span><span class="mini-avatar" style="background:var(--ring-slate)">D</span><span class="mini-avatar" style="background:var(--ring-pink)">D</span>
+        </div>
+        <div class="plan-banner pink">共同创造<span class="small">从 3 人小组到 300 人团队</span></div>
+        <ul class="plan-list">
+          <li><span class="tick">✓</span>共享云盘与知识库</li>
+          <li><span class="tick">✓</span>团队 Agent 统一配置</li>
+          <li><span class="tick">✓</span>成员权限与用量管理</li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="#cta">组建团队 <span class="arr">→</span></a>
+      </article>
+      <article class="plan-card reveal">
+        <h3>企业版</h3>
+        <p class="plan-sub">安全合规与专属部署，满足组织级管控要求。</p>
+        <div class="plan-avatars">
+          <span class="mini-avatar" style="background:var(--ring-ink)">D</span><span class="mini-avatar" style="background:var(--ring-slate)">D</span><span class="mini-avatar" style="background:var(--ring-lavender)">D</span>
+        </div>
+        <div class="plan-banner gray">安全扩展<span class="small">SSO · 审计日志 · 专属环境</span></div>
+        <ul class="plan-list">
+          <li><span class="tick">✓</span>私有化与专属云部署</li>
+          <li><span class="tick">✓</span>细粒度权限与审计</li>
+          <li><span class="tick">✓</span>专属客户成功支持</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" href="#cta">联系销售 <span class="arr">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="serif">组件体系</h2>
+      <p class="sub">按钮、输入与标签均引用同一套 Token，深浅主题下保持一致的暖纸气质。</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-box reveal">
+        <h3>Buttons</h3>
+        <div class="comp-row">
+          <button class="btn btn-primary">主按钮 <span class="arr">→</span></button>
+          <button class="btn btn-secondary">次按钮 <span class="arr">→</span></button>
+          <button class="btn btn-outline">描边按钮</button>
+        </div>
+        <div class="comp-row">
+          <button class="btn btn-ghost">幽灵按钮</button>
+          <button class="btn btn-primary" disabled>禁用状态</button>
+          <button class="btn btn-primary btn-sm">小按钮</button>
+        </div>
+      </div>
+      <div class="comp-box reveal">
+        <h3>Inputs &amp; Tags</h3>
+        <div class="comp-row"><input class="input" type="text" placeholder="告诉 Demo 你想完成什么…"></div>
+        <div class="comp-row">
+          <span class="tag ok">✓ 已完成</span>
+          <span class="tag neutral">进行中</span>
+          <span class="tag pink">新消息</span>
+          <span class="tag blue">云端执行</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dark-stage" id="cta">
+  <section class="aurora">
+    <div class="aurora-img" aria-hidden="true"></div>
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 11c2-1 3-4 3-6 2 1 5 3 7 2-1 3-4 6-7 6-1 0-2-1-3-2z" fill="#fff"/></svg></span>
+      Demo 伙伴
+    </a>
+    <h2>把任务交给 Demo，把时间还给创造</h2>
+    <div class="aurora-cta">
+      <a class="btn btn-white" href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 13h4"/></svg>
+        下载桌面端 <span class="arr">→</span>
+      </a>
+      <a class="btn btn-glass" href="#">打开网页版 <span class="arr">→</span></a>
+      <a class="btn btn-glass" href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="6" height="12" rx="1.5"/></svg>
+        下载移动端 <span class="arr">→</span>
+      </a>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="#" style="color:#fff">
+            <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 11c2-1 3-4 3-6 2 1 5 3 7 2-1 3-4 6-7 6-1 0-2-1-3-2z" fill="#fff"/></svg></span>
+            Demo 伙伴
+          </a>
+          <span class="slogan">和 AI 一起，把工作往前推进。</span>
+          <div class="socials">
+            <a class="social" href="#" aria-label="社区"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="8" r="2"/><circle cx="11" cy="8" r="2"/></svg></a>
+            <a class="social" href="#" aria-label="视频"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l6 4-6 4z"/></svg></a>
+            <a class="social" href="#" aria-label="邮件"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M2 5l6 4 6-4"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-links">
+          <span class="col-title">产品</span>
+          <a href="#">Demo 伙伴</a><a href="#">Demo 编程</a><a href="#">Demo 云盘</a><a href="#">Demo 开源</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <span>邮箱：hello@demo.example</span><span>社区</span><span>文档</span><span>使用须知</span><span>用户协议</span><span>隐私协议</span>
+        <span>测试备案号 00000000000000</span><span>©2026 Demo 伙伴 · 示例文案与名称均为测试数据</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<button class="theme-toggle" id="themeToggle" aria-label="切换深浅主题">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 10.5A6 6 0 0 1 7.5 4 6 6 0 1 0 14 10.5z"/></svg>
+</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var toggle = document.getElementById("themeToggle");
+  toggle.addEventListener("click", function(){
+    var html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === "dark" ? "" : "dark";
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  var focusIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("lit"); focusIO.unobserve(e.target); }
+    });
+  }, {threshold:.6});
+  document.querySelectorAll(".focus-line").forEach(function(el){ focusIO.observe(el); });
+
+  if (!reduced){
+    var feed = document.getElementById("agentFeed");
+    var card = document.getElementById("progressCard");
+    var tick = 0;
+    setInterval(function(){
+      tick++;
+      feed.classList.add("shift");
+      feed.addEventListener("animationend", function h(){
+        feed.classList.remove("shift");
+        feed.removeEventListener("animationend", h);
+        feed.appendChild(feed.firstElementChild);
+      });
+      if (tick % 3 === 0){
+        card.classList.remove("enter");
+        void card.offsetWidth;
+        card.classList.add("enter");
+      }
+    }, 2800);
+  }
+})();
+</script>
+</body>
+</html>

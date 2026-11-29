@@ -98,6 +98,16 @@
 
 > 超写实 3D 美学，模拟柔软可充气的黏土物件，多层阴影堆叠、糖果店般鲜艳色彩、触觉微交互与有机漂浮的环境元素，营造高级而趣味的数字玩具体验。
 
+### [Coze Serif Cream](./templates/Coze-Serif-Cream/)
+
+<p>
+  <img src="./assets/screenshots/Coze-Serif-Cream-01-serif-hero.png" width="32.5%" alt="Coze Serif Cream — slide 01" />
+  <img src="./assets/screenshots/Coze-Serif-Cream-02-agent-demo.png" width="32.5%" alt="Coze Serif Cream — slide 02" />
+  <img src="./assets/screenshots/Coze-Serif-Cream-03-aurora-cta.png" width="32.5%" alt="Coze Serif Cream — slide 03" />
+</p>
+
+> 暖纸奶油双色交替分节的职场 AI 落地页风格。宋体负字距大标题与七色徽章头像组建立编辑气质，自播放 Agent 会话演示与滚动文字聚焦承担叙事动效，黑胶囊三段按钮贯穿全页，暗色极光与玻璃按钮电影式收尾，支持深浅双主题。
+
 ### [Cyberpunk](./templates/Cyberpunk/)
 
 <p>
