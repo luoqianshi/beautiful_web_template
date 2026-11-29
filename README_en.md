@@ -318,6 +318,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Stark black and white, high contrast, tight grids, newspaper aesthetic, sharp lines, editorial depth.
 
+### [Notion Tatami Bento](./templates/Notion-Tatami-Bento/)
+
+<p>
+  <img src="./assets/screenshots/Notion-Tatami-Bento-01-capsule-hero.png" width="32.5%" alt="Notion Tatami Bento — slide 01" />
+  <img src="./assets/screenshots/Notion-Tatami-Bento-02-bento-panels.png" width="32.5%" alt="Notion Tatami Bento — slide 02" />
+  <img src="./assets/screenshots/Notion-Tatami-Bento-03-cta-footer.png" width="32.5%" alt="Notion Tatami Bento — slide 03" />
+</p>
+
+> Warm tatami-white canvas, ultra-bold grotesque headline with a pale-blue capsule word and pulsing dot, hand-drawn doodles peeking over a product window, bento gray panels and a 60s grayscale logo marquee.
+
 ### [Organic](./templates/Organic/)
 
 <p>

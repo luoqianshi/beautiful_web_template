@@ -318,6 +318,16 @@
 
 > 纯黑白、高对比、紧凑网格、报纸美学、锐利线条、编辑深度。
 
+### [Notion Tatami Bento](./templates/Notion-Tatami-Bento/)
+
+<p>
+  <img src="./assets/screenshots/Notion-Tatami-Bento-01-capsule-hero.png" width="32.5%" alt="Notion Tatami Bento — slide 01" />
+  <img src="./assets/screenshots/Notion-Tatami-Bento-02-bento-panels.png" width="32.5%" alt="Notion Tatami Bento — slide 02" />
+  <img src="./assets/screenshots/Notion-Tatami-Bento-03-cta-footer.png" width="32.5%" alt="Notion Tatami Bento — slide 03" />
+</p>
+
+> 暖灰白榻榻米画布，超粗黑体标题内嵌浅蓝胶囊与脉冲蓝点，手绘涂鸦探头产品窗口，便当盒灰底面板与 60s 灰度 logo 跑马灯。
+
 ### [Organic](./templates/Organic/)
 
 <p>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Tatami Bento — 组件库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Georgia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#ffffff;
+  --surface:#f6f5f4;
+  --surface-soft:#f9f9f8;
+  --surface-warm:#fff5e0;
+  --foreground:rgba(0,0,0,0.95);
+  --text-secondary:rgba(0,0,0,0.898);
+  --text-muted:rgba(0,0,0,0.54);
+  --accent:#0075de;
+  --accent-hover:#005bab;
+  --accent-active:#00396b;
+  --accent-soft:#e6f3fe;
+  --accent-softer:#f2f9ff;
+  --border:rgba(0,0,0,0.05);
+  --border-strong:#dfdcd9;
+  --gray-300:#dfdcd9;
+  --gray-400:#a39e98;
+  --gray-500:#78736f;
+  --badge-yellow:#ffb110;
+  --badge-red:#f64932;
+  --badge-green:#1aae39;
+  --badge-indigo:#2537b1;
+  --yellow-100:#fff5e0;
+  --blue-100:#f2f9ff;
+  --red-100:#fef3f1;
+  --green-100:#f0faf2;
+  --radius-btn:8px;
+  --radius-card:12px;
+  --radius-panel:16px;
+  --radius-pill:9999px;
+  --shadow-card:0 0.175px 1.041px rgba(0,0,0,0.01),0 0.8px 2.925px rgba(0,0,0,0.02),0 2.025px 7.847px rgba(0,0,0,0.027),0 4px 18px rgba(0,0,0,0.04);
+  --shadow-nav:0 1px var(--border-strong);
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-serif:Georgia,"Lyon Text","Songti SC","SimSun",serif;
+  --font-mono:"iA Writer Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --dur-150:.15s;
+  --dur-200:.2s;
+  --dur-300:.3s;
+  --ease-in:cubic-bezier(0.42,0,1,1);
+  --ease-out:cubic-bezier(0,0,0.58,1);
+  --marquee-gap:48px;
+  --container:1229px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--background);color:var(--foreground);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,svg{display:block}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-btn);font-size:15px;font-weight:500;padding:12px 16px;transition:background-color var(--dur-200) var(--ease-in),box-shadow var(--dur-200) var(--ease-in),transform var(--dur-300) var(--ease-out)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active{background:var(--accent-active)}
+.btn-secondary{background:var(--accent-soft);color:var(--accent)}
+.btn-secondary:hover{background:var(--accent-softer)}
+.btn-outline{background:var(--background);color:var(--accent);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--surface-soft)}
+.btn-lg{padding:14px 24px;font-size:16px}
+.btn:disabled,.btn[aria-disabled="true"]{background:var(--surface);color:var(--gray-400);cursor:not-allowed;border:1px solid var(--border)}
+.btn-arrow{width:32px;height:32px;border-radius:50%;background:var(--foreground);color:#fff;display:inline-flex;align-items:center;justify-content:center;border:none;transition:transform var(--dur-200) var(--ease-out)}
+.btn-arrow:hover{transform:scale(1.08)}
+
+/* ---------- nav ---------- */
+.nav-wrap{position:sticky;top:0;z-index:50;background:var(--background)}
+.nav{height:64px;display:flex;align-items:center;gap:24px;padding:0 24px;max-width:1440px;margin:0 auto;box-shadow:0 1px rgba(0,0,0,0)}
+.nav.scrolled{animation:nav-shadow var(--dur-300) var(--ease-out) forwards}
+@keyframes nav-shadow{0%{box-shadow:0 1px rgba(0,0,0,0)}100%{box-shadow:var(--shadow-nav)}}
+.nav-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-0.25px}
+.nav-logo .mark{width:28px;height:28px;border:2px solid var(--foreground);border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;font-family:var(--font-serif)}
+.nav-links{display:flex;align-items:center;gap:4px;margin:0 auto}
+.nav-link{position:relative;background:transparent;border:none;font-size:14px;font-weight:500;color:var(--text-secondary);padding:8px 12px;border-radius:var(--radius-btn);transition:background-color var(--dur-150) var(--ease-in)}
+.nav-link:hover{background:rgba(0,0,0,0.05)}
+.nav-link .caret{display:inline-block;margin-left:4px;font-size:10px;opacity:.6}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-login{font-size:14px;font-weight:500}
+.nav-login:hover{color:var(--accent)}
+.dropdown{position:relative}
+.dropdown-panel{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:8px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity var(--dur-150) var(--ease-out),transform var(--dur-150) var(--ease-out)}
+.dropdown.open .dropdown-panel{opacity:1;transform:translateY(0);pointer-events:auto}
+.dropdown-panel a{display:block;padding:8px 12px;font-size:14px;border-radius:6px;color:var(--text-secondary)}
+.dropdown-panel a:hover{background:var(--surface-soft);color:var(--foreground)}
+.nav-burger{display:none;background:none;border:none;font-size:20px;padding:8px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 24px 0;text-align:center}
+.hero h1{font-size:96px;font-weight:600;line-height:100px;letter-spacing:-4.6px;max-width:1000px;margin:0 auto}
+.hero-pill{display:inline-flex;align-items:center;gap:18px;background:var(--accent-softer);border-radius:var(--radius-pill);padding:0 36px;vertical-align:baseline}
+.hero-dot{width:26px;height:26px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s var(--ease-in) infinite alternate}
+@keyframes pulse-dot{0%{opacity:.2}100%{opacity:.75}}
+.hero-sub{margin:24px auto 0;font-size:18px;color:var(--text-secondary);max-width:640px}
+.hero-actions{margin-top:32px;display:flex;gap:12px;justify-content:center}
+
+/* ---------- product window ---------- */
+.stage{position:relative;max-width:960px;margin:40px auto 0;padding:0 24px}
+.window{background:var(--background);border:1px solid var(--border);border-radius:8px 8px 0 0;box-shadow:var(--shadow-card);overflow:hidden;position:relative;z-index:1}
+.window-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-soft)}
+.traffic{display:flex;gap:6px}
+.traffic span{width:10px;height:10px;border-radius:50%;background:var(--gray-300)}
+.tab{display:flex;align-items:center;gap:6px;background:var(--background);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500}
+.tab .t-ico{width:12px;height:12px;border-radius:3px;background:var(--badge-red)}
+.window-body{display:flex;height:300px;overflow:hidden}
+.side{width:200px;flex-shrink:0;border-right:1px solid var(--border);padding:12px 8px;font-size:13px;color:var(--text-secondary);background:var(--surface-soft)}
+.side .ws{font-weight:600;color:var(--foreground);padding:6px 8px;display:flex;gap:6px;align-items:center}
+.side ul{list-style:none;margin-top:4px}
+.side li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px}
+.side li:hover{background:rgba(0,0,0,0.04)}
+.side .s-ico{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.side .grp{margin-top:10px;padding:4px 8px;font-size:11px;color:var(--text-muted)}
+.board{flex:1;padding:20px 24px}
+.board-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.board-head .b-ico{width:36px;height:36px;border-radius:8px;background:var(--red-100);display:flex;align-items:center;justify-content:center}
+.board-head h3{font-size:22px;font-weight:700;letter-spacing:-0.25px}
+.board-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kcol{background:var(--surface-soft);border-radius:8px;padding:8px}
+.kcol-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 6px}
+.kcol-head .dot{width:8px;height:8px;border-radius:50%}
+.kcol-head .count{color:var(--text-muted);font-weight:400}
+.kcard{background:var(--background);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12px;margin-top:8px;color:var(--text-secondary)}
+.doodle{position:absolute;z-index:2;pointer-events:none}
+.doodle-right{top:-58px;right:60px;width:110px}
+.doodle-left{bottom:-4px;left:-16px;width:96px}
+
+/* ---------- marquee ---------- */
+.marquee-band{border-top:1px solid var(--border);margin-top:0;background:var(--background);overflow:hidden;padding:20px 0}
+.marquee{display:flex;width:max-content;gap:var(--marquee-gap);animation:marquee 60s linear infinite}
+.marquee-band:hover .marquee{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(calc(-50% - var(--marquee-gap)/2))}}
+.marquee ul{display:flex;align-items:center;gap:var(--marquee-gap);list-style:none}
+.marquee li{display:flex;align-items:center;gap:var(--marquee-gap);color:var(--gray-500);font-weight:700;font-size:20px;letter-spacing:-0.25px;white-space:nowrap}
+.marquee li::after{content:"·";font-size:24px;color:var(--gray-400)}
+.marquee li.serif{font-family:var(--font-serif);font-weight:600}
+.marquee li.mono{font-family:var(--font-mono);font-weight:600;font-size:17px;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+.section{padding:80px 0}
+.section-label{font-size:14px;color:var(--text-muted);margin-bottom:16px}
+.bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bento{background:var(--surface);border-radius:var(--radius-panel);padding:24px;position:relative;overflow:hidden;min-height:360px}
+.bento.warm{background:var(--surface-warm)}
+.bento.wide{grid-column:1/-1;min-height:320px}
+.bento h2{font-size:22px;font-weight:700;letter-spacing:-0.25px;line-height:28px;max-width:360px;margin:8px 0 16px}
+.bento .b-label{font-size:14px;color:var(--text-muted)}
+.bento-ui{position:absolute;right:24px;bottom:0;width:52%;display:flex;flex-direction:column;gap:12px}
+.ui-card{background:var(--background);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px}
+.audio-pill{display:flex;align-items:center;gap:12px;background:var(--background);border-radius:var(--radius-pill);box-shadow:var(--shadow-card);padding:12px 16px;font-size:14px;font-weight:500}
+.wave{display:flex;align-items:center;gap:2px;flex:1;height:20px}
+.wave i{width:2px;background:var(--gray-400);border-radius:1px}
+.audio-btn{width:28px;height:28px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:10px}
+.audio-pause{background:var(--surface);color:var(--foreground)}
+.audio-stop{background:var(--badge-red);color:#fff}
+.doc-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 4px;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+.tag{font-size:11px;font-weight:500;border-radius:4px;padding:2px 8px}
+.tag-green{background:var(--green-100);color:var(--badge-green)}
+.tag-yellow{background:var(--yellow-100);color:#a16c00}
+.tag-blue{background:var(--blue-100);color:var(--accent)}
+.chart-card{position:relative}
+.bars{display:flex;align-items:flex-end;gap:14px;height:96px;padding:8px 12px}
+.bars i{width:14px;border-radius:3px 3px 0 0}
+.ask-bar{display:flex;align-items:center;gap:12px;background:var(--background);border-radius:var(--radius-pill);box-shadow:var(--shadow-card);padding:12px 12px 12px 20px;font-size:14px;color:var(--text-secondary);margin-top:-18px;position:relative}
+.ask-send{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;border:none;flex-shrink:0}
+.chat-bubble{background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text-secondary);max-width:320px}
+.chat-bubble.me{background:var(--green-100);margin-left:auto}
+.bento-flex{display:flex;gap:24px;align-items:flex-start}
+.bento-flex .bento-copy{flex:0 0 34%}
+.bento-flex .bento-demo{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ---------- feature cards ---------- */
+.cards-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.fcard{background:var(--background);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px;transition:transform var(--dur-200) var(--ease-out),box-shadow var(--dur-200) var(--ease-out)}
+.cards-row .fcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.fcard .badge{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:40px}
+.fcard h3{font-size:16px;font-weight:700;line-height:24px;letter-spacing:-0.125px}
+.fcard h3 .arr{font-weight:400;margin-left:4px}
+
+/* ---------- specimens ---------- */
+.spec-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.spec{background:var(--surface);border-radius:var(--radius-panel);padding:24px}
+.spec h4{font-size:14px;font-weight:500;color:var(--text-muted);margin-bottom:16px}
+.spec .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.input{width:100%;border:1px solid var(--border-strong);border-radius:var(--radius-btn);padding:12px 16px;font-size:15px;font-family:inherit;background:var(--background);color:var(--foreground);transition:box-shadow var(--dur-150) var(--ease-out)}
+.input::placeholder{color:var(--gray-400)}
+.input:focus{outline:2px solid var(--accent);outline-offset:2px}
+.badge-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:var(--radius-pill);padding:4px 12px}
+
+/* ---------- final cta ---------- */
+.final{background:var(--surface);text-align:center;padding:120px 24px}
+.final h2{font-size:54px;font-weight:700;letter-spacing:-1.875px;line-height:56px}
+.final .hero-actions{margin-top:32px}
+
+/* ---------- footer ---------- */
+footer{padding:80px 24px 24px;background:var(--background)}
+.foot-grid{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:24px}
+.foot-brand .nav-logo{margin-bottom:32px}
+.foot-quote{font-family:var(--font-serif);font-size:16px;line-height:1.6;color:var(--text-secondary);max-width:220px}
+.foot-quote-by{margin-top:16px;font-size:13px;color:var(--text-muted)}
+.foot-col h5{font-size:14px;font-weight:500;color:var(--text-muted);margin-bottom:16px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:12px}
+.foot-col a{font-size:14px;color:var(--text-secondary)}
+.foot-col a:hover{color:var(--accent)}
+.foot-legal{max-width:var(--container);margin:64px auto 0;display:flex;align-items:center;gap:24px;font-size:13px;color:var(--text-muted);flex-wrap:wrap}
+.lang-pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:8px 16px;font-size:13px;background:var(--background);color:var(--text-secondary)}
+.lang-pill:hover{background:var(--surface-soft)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero h1{font-size:64px;line-height:68px;letter-spacing:-2.5px}
+  .hero-pill{padding:0 24px;gap:12px}
+  .hero-dot{width:18px;height:18px}
+  .bento-grid{grid-template-columns:1fr}
+  .cards-row{grid-template-columns:repeat(3,1fr)}
+  .spec-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .section{padding:64px 0}
+  .bento-flex{flex-direction:column}
+  .bento-flex .bento-copy{flex:none}
+}
+@media (max-width:768px){
+  .nav-links{display:none}
+  .nav-burger{display:block;margin-left:auto}
+  .nav-cta .btn{display:none}
+  .hero{padding-top:48px}
+  .hero h1{font-size:40px;line-height:46px;letter-spacing:-1.5px}
+  .hero-sub{font-size:16px}
+  .side{display:none}
+  .board-cols{grid-template-columns:1fr 1fr}
+  .cards-row{grid-template-columns:1fr 1fr}
+  .doodle-left{display:none}
+  .doodle-right{width:72px;top:-38px;right:24px}
+  .final{padding:80px 24px}
+  .final h2{font-size:42px;line-height:48px;letter-spacing:-1.5px}
+  .bento-ui{position:static;width:100%;margin-top:16px}
+  .bento{min-height:0}
+  .section{padding:48px 0}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .marquee{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<div class="nav-wrap">
+  <nav class="nav" id="nav" aria-label="主导航">
+    <a class="nav-logo" href="#"><span class="mark">D</span>Demo</a>
+    <div class="nav-links">
+      <div class="dropdown" id="dd-product">
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true">产品 <span class="caret">▾</span></button>
+        <div class="dropdown-panel">
+          <a href="#">Demo 文档</a><a href="#">Demo 看板</a><a href="#">Demo 代理</a><a href="#">Demo 会议</a>
+        </div>
+      </div>
+      <div class="dropdown" id="dd-res">
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true">资源 <span class="caret">▾</span></button>
+        <div class="dropdown-panel">
+          <a href="#">帮助中心</a><a href="#">学院</a><a href="#">社区</a><a href="#">模板市集</a>
+        </div>
+      </div>
+      <button class="nav-link">企业版</button>
+      <button class="nav-link">价格</button>
+      <button class="nav-link">申请演示</button>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-login" href="#">登录</a>
+      <a class="btn btn-primary" href="#">免费获取 Demo</a>
+      <button class="nav-burger" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <h1>让团队与代理<br>共用一张<span class="hero-pill"><span class="hero-dot" aria-hidden="true"></span>工作台</span>。</h1>
+  <p class="hero-sub">为团队准备的 AI 助手：补全背景、找到答案，把琐事自动做完。</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary btn-lg" href="#">免费获取 Demo</a>
+    <a class="btn btn-secondary btn-lg" href="#">申请演示</a>
+  </div>
+</header>
+
+<!-- ================= PRODUCT WINDOW ================= -->
+<div class="stage">
+  <svg class="doodle doodle-right" viewBox="0 0 110 90" fill="none" aria-hidden="true">
+    <path d="M18 88 C10 52 26 16 58 12 C90 8 104 34 100 60 C97 78 88 88 80 88" stroke="#191918" stroke-width="2.5" stroke-linecap="round" fill="#fff"/>
+    <path d="M46 40 C48 36 52 36 54 40" stroke="#191918" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M70 38 C72 34 76 34 78 38" stroke="#191918" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M60 44 C58 56 56 64 52 70 C56 73 62 73 65 71" stroke="#191918" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="doodle doodle-left" viewBox="0 0 96 110" fill="none" aria-hidden="true">
+    <circle cx="48" cy="22" r="12" stroke="#191918" stroke-width="2.5" fill="#191918"/>
+    <path d="M28 44 C28 30 68 30 68 44 C70 62 64 74 48 76 C32 74 26 62 28 44 Z" stroke="#191918" stroke-width="2.5" fill="#fff"/>
+    <circle cx="40" cy="50" r="2" fill="#191918"/><circle cx="56" cy="50" r="2" fill="#191918"/>
+    <path d="M42 62 C46 65 52 65 55 62" stroke="#191918" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 78 C20 88 18 100 20 110 M66 78 C76 88 78 100 76 110" stroke="#191918" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div class="window">
+    <div class="window-bar">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="tab"><span class="t-ico"></span>Demo Labs HQ</div>
+      <span style="color:var(--gray-400);font-size:14px">＋</span>
+    </div>
+    <div class="window-body">
+      <aside class="side">
+        <div class="ws">◈ Demo Labs <span style="font-size:10px;opacity:.5">▾</span></div>
+        <ul>
+          <li><span class="s-ico" style="background:var(--gray-300)"></span>搜索</li>
+          <li><span class="s-ico" style="background:var(--gray-300)"></span>主页</li>
+          <li><span class="s-ico" style="background:var(--gray-300)"></span>会议</li>
+          <li><span class="s-ico" style="background:var(--accent-soft)"></span>Demo AI</li>
+        </ul>
+        <div class="grp">代理</div>
+        <ul>
+          <li><span class="s-ico" style="background:var(--badge-indigo);border-radius:50%"></span>任务路由代理</li>
+          <li><span class="s-ico" style="background:var(--badge-yellow);border-radius:50%"></span>项目报告代理</li>
+          <li><span class="s-ico" style="background:var(--badge-red);border-radius:50%"></span>Q&amp;A 代理</li>
+          <li><span class="s-ico" style="background:var(--badge-green);border-radius:50%"></span>IT 帮助台</li>
+        </ul>
+      </aside>
+      <div class="board">
+        <div class="board-head">
+          <span class="b-ico"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="9" height="12" rx="2" fill="#f64932"/><rect x="8" y="2" width="8" height="10" rx="2" fill="#ff8b7c"/></svg></span>
+          <h3>Demo Labs HQ</h3>
+        </div>
+        <div class="board-cols">
+          <div class="kcol">
+            <div class="kcol-head"><span class="dot" style="background:var(--badge-indigo)"></span>待办事项 <span class="count">10</span></div>
+            <div class="kcard">更新帮助中心和办公文档</div>
+            <div class="kcard">审核营销活动资源</div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><span class="dot" style="background:var(--badge-yellow)"></span>进行中 <span class="count">5</span></div>
+            <div class="kcard">销售演示同步</div>
+            <div class="kcard">发布演示视频</div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><span class="dot" style="background:var(--accent)"></span>审核中 <span class="count">3</span></div>
+            <div class="kcard">每周销售状态报告</div>
+            <div class="kcard">营销活动设计</div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><span class="dot" style="background:var(--badge-green)"></span>已完成 <span class="count">35</span></div>
+            <div class="kcard">项目引导</div>
+            <div class="kcard">敲定发布时间轴</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOGO MARQUEE ================= -->
+<div class="marquee-band" aria-label="客户 logo 跑马灯">
+  <div class="marquee">
+    <ul>
+      <li>Democorp</li><li class="serif">Aster&amp;Co</li><li>Figment</li><li class="mono">fedmark</li><li>Rampline</li><li class="mono">quillbase</li><li>Subtext</li><li class="mono">nimbex</li><li>TOYBOX</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Democorp</li><li class="serif">Aster&amp;Co</li><li>Figment</li><li class="mono">fedmark</li><li>Rampline</li><li class="mono">quillbase</li><li>Subtext</li><li class="mono">nimbex</li><li>TOYBOX</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= BENTO ================= -->
+<section class="section">
+  <div class="container">
+    <div class="bento-grid">
+      <article class="bento reveal">
+        <div class="b-label">自动开展繁琐工作</div>
+        <h2>代理轮班不下线，琐事自己跑完。</h2>
+        <button class="btn-arrow" aria-label="了解更多">→</button>
+        <div class="bento-ui">
+          <div class="ui-card" style="padding:8px 16px">
+            <div class="doc-row">冲刺规划（冲刺 27）<span class="tag tag-green">产品运营</span></div>
+            <div class="doc-row">冲刺回顾（冲刺 26）<span><span class="tag tag-green">产品运营</span> <span class="tag tag-yellow">设计</span></span></div>
+            <div class="doc-row" style="border:none">发布准备情况 — 2026.07 版<span class="tag tag-blue">增长</span></div>
+          </div>
+          <div class="audio-pill">
+            技术设计审核
+            <span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:5px"></i><i style="height:10px"></i><i style="height:4px"></i></span>
+            <button class="audio-btn audio-pause" aria-label="暂停">❚❚</button>
+            <button class="audio-btn audio-stop" aria-label="停止">■</button>
+          </div>
+        </div>
+      </article>
+      <article class="bento warm reveal">
+        <div class="b-label">向你的工作区提问</div>
+        <h2>答案来自团队自己的知识。</h2>
+        <button class="btn-arrow" aria-label="了解更多">→</button>
+        <div class="bento-ui">
+          <div class="ui-card chart-card">
+            <div class="bars" aria-hidden="true">
+              <i style="height:52%;background:var(--badge-yellow)"></i>
+              <i style="height:88%;background:var(--accent)"></i>
+              <i style="height:64%;background:var(--badge-green)"></i>
+              <i style="height:96%;background:var(--badge-red)"></i>
+              <i style="height:40%;background:var(--gray-300)"></i>
+            </div>
+          </div>
+          <div class="ask-bar">下一季度最值得投入的方向是什么？<button class="ask-send" aria-label="发送">↑</button></div>
+        </div>
+      </article>
+      <article class="bento wide reveal">
+        <div class="bento-flex">
+          <div class="bento-copy">
+            <div class="b-label">工程团队</div>
+            <h2>从任务到对话，代理自己认领工作。</h2>
+            <button class="btn-arrow" aria-label="了解更多">→</button>
+          </div>
+          <div class="bento-demo">
+            <div class="ui-card">
+              <div style="font-size:14px;font-weight:700;margin-bottom:10px">🔧 工程任务</div>
+              <div class="kcol" style="background:var(--red-100)">
+                <div class="kcol-head"><span class="dot" style="background:var(--badge-red)"></span>新 <span class="count">2</span></div>
+                <div class="kcard">修复 H1 的换行<br><span class="tag" style="background:var(--red-100);color:var(--badge-red)">高优先级</span></div>
+                <div class="kcard">动画优化<br><span class="tag tag-green">低优先级</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="chat-bubble">查看 🔧 工程任务 中的内容，看看你可以帮助团队完成哪些任务。</div>
+              <div class="chat-bubble me">我来快速查看处理中的任务和新任务。已更新 5 个页面，修复 H1 的换行 优先级最高，要我现在开始处理吗？</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURE CARDS ================= -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-label">了解 Demo AI 的功能</div>
+    <div class="cards-row">
+      <a class="fcard reveal" href="#">
+        <span class="badge" style="background:var(--accent)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="5" width="12" height="9" rx="2" stroke="#fff" stroke-width="1.8"/><circle cx="8" cy="9.5" r="1.2" fill="#fff"/><circle cx="12" cy="9.5" r="1.2" fill="#fff"/><path d="M10 14v3" stroke="#fff" stroke-width="1.8"/></svg></span>
+        <h3>分流产品反馈 <span class="arr">→</span></h3>
+      </a>
+      <a class="fcard reveal" href="#">
+        <span class="badge" style="background:var(--badge-yellow)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8 L10 4 L15 8 L15 14 L5 14 Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.1" fill="#fff"/><circle cx="11.5" cy="10" r="1.1" fill="#fff"/></svg></span>
+        <h3>在聊天中解决支持工单 <span class="arr">→</span></h3>
+      </a>
+      <a class="fcard reveal" href="#">
+        <span class="badge" style="background:var(--badge-red)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3 L16 6 V11 C16 15 13 17 10 17 C7 17 4 15 4 11 V6 Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10 l2 2 l3 -4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>更快响应安全警报 <span class="arr">→</span></h3>
+      </a>
+      <a class="fcard reveal" href="#">
+        <span class="badge" style="background:var(--badge-green)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="4" width="12" height="12" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M7 9h6M7 12h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>自动生成每周报告 <span class="arr">→</span></h3>
+      </a>
+      <a class="fcard reveal" href="#">
+        <span class="badge" style="background:var(--badge-indigo)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 13 C5 13 4 11 4 9.5 C4 7 6 5 8 5 C8.5 3.5 10 3 11 3 C13.5 3 15 5 15 7 C16.5 7.5 17 9 17 10 C17 12 15.5 13 14 13 Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>创建你自己的开发者工具 <span class="arr">→</span></h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPECIMENS ================= -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-label">组件样本</div>
+    <div class="spec-grid">
+      <div class="spec reveal">
+        <h4>按钮体系</h4>
+        <div class="row">
+          <button class="btn btn-primary">主按钮</button>
+          <button class="btn btn-secondary">次按钮</button>
+          <button class="btn btn-outline">描边</button>
+          <button class="btn btn-primary" disabled>禁用</button>
+        </div>
+      </div>
+      <div class="spec reveal">
+        <h4>输入框</h4>
+        <input class="input" type="text" placeholder="向工作区提问…" aria-label="示例输入框">
+        <div class="row" style="margin-top:12px">
+          <div class="ask-bar" style="flex:1;margin:0;box-shadow:none;border:1px solid var(--border)">搜索文档…<button class="ask-send" aria-label="发送">↑</button></div>
+        </div>
+      </div>
+      <div class="spec reveal">
+        <h4>徽章 / 标签</h4>
+        <div class="row">
+          <span class="badge-pill" style="background:var(--blue-100);color:var(--accent)">● 审核中 3</span>
+          <span class="badge-pill" style="background:var(--green-100);color:var(--badge-green)">已完成</span>
+          <span class="badge-pill" style="background:var(--yellow-100);color:#a16c00">设计</span>
+          <span class="badge-pill" style="background:var(--red-100);color:var(--badge-red)">高优先级</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <h2>立即开始。</h2>
+  <div class="hero-actions">
+    <a class="btn btn-primary btn-lg" href="#">免费获取 Demo</a>
+    <a class="btn btn-outline btn-lg" href="#">申请演示</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="nav-logo" href="#"><span class="mark">D</span>Demo</a>
+      <p class="foot-quote">“先整理好一张桌子，<br>想法才愿意坐下来。”</p>
+      <p class="foot-quote-by">— 测试引言作者</p>
+    </div>
+    <div class="foot-col">
+      <h5>产品</h5>
+      <ul><li><a href="#">功能</a></li><li><a href="#">最近更新</a></li><li><a href="#">Demo AI</a></li><li><a href="#">价格</a></li><li><a href="#">下载</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h5>资源</h5>
+      <ul><li><a href="#">客户故事</a></li><li><a href="#">连接</a></li><li><a href="#">市集</a></li><li><a href="#">帮助中心</a></li><li><a href="#">学院</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h5>公司</h5>
+      <ul><li><a href="#">关于我们</a></li><li><a href="#">工作机会</a></li><li><a href="#">安全</a></li><li><a href="#">状态</a></li><li><a href="#">条款和隐私</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h5>Demo 适用于</h5>
+      <ul><li><a href="#">企业</a></li><li><a href="#">小型企业</a></li><li><a href="#">初创公司</a></li><li><a href="#">开发者</a></li></ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 Demo Labs, Inc.</span>
+    <span>测试备案号 00000000000000</span>
+    <a href="#">Cookie 设置</a>
+    <button class="lang-pill">🌐 简体中文 <span style="font-size:10px;opacity:.6">▾</span></button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  document.querySelectorAll(".dropdown").forEach(function(dd){
+    var trigger = dd.querySelector(".nav-link");
+    trigger.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = dd.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function(){
+    document.querySelectorAll(".dropdown.open").forEach(function(dd){
+      dd.classList.remove("open");
+      dd.querySelector(".nav-link").setAttribute("aria-expanded","false");
+    });
+  });
+
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.15});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
