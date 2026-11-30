@@ -98,6 +98,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Bright collaboration blue-green: a white base with dual brand identity of blue #3b72ff and collab green #43cf7c, sparing orange #ff5733 accents. Pill chips, 16px rounded cards, 1px light borders and micro-shadows. Signatures include a 7-column dot-matrix activity chart, an infinite canvas with dot-grid space and colored relation edges, a blue-to-green wave brand loader, mascot blob characters, and a blue/lavender/mint aurora mesh profile background. System font stack with zero external dependencies; motion stays short at 140/200/260ms.
 
+### [Clay-Terminal-Ivory](./templates/Clay-Terminal-Ivory/)
+
+<p>
+  <img src="./assets/screenshots/Clay-Terminal-Ivory-01.png" width="32.5%" alt="Clay-Terminal-Ivory — slide 01" />
+  <img src="./assets/screenshots/Clay-Terminal-Ivory-02.png" width="32.5%" alt="Clay-Terminal-Ivory — slide 02" />
+  <img src="./assets/screenshots/Clay-Terminal-Ivory-03.png" width="32.5%" alt="Clay-Terminal-Ivory — slide 03" />
+</p>
+
+> Ivory warm-paper ground on a 21-step warm-gray ramp with a single terracotta clay accent, medium-weight serif display titles above hand-drawn line pictograms, black pill buttons with double-ring hover, a dark terminal theater with three-tab scripted typing playback, frame-stepped spark sprites, and a sticky changelog column — quiet, bookish developer-tool craft.
+
 ### [Claymorphism](./templates/Claymorphism/)
 
 <p>

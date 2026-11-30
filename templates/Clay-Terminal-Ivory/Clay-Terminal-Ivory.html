@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clay Terminal Ivory — 组件库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Token 层 ============ */
+:root{
+  --gray-000:#ffffff; --gray-050:#faf9f5; --gray-100:#f5f4ed; --gray-150:#f0eee6;
+  --gray-200:#e8e6dc; --gray-250:#dedcd1; --gray-300:#d1cfc5; --gray-350:#c2c0b6;
+  --gray-400:#b0aea5; --gray-450:#9c9a92; --gray-500:#87867f; --gray-550:#73726c;
+  --gray-600:#5e5d59; --gray-650:#4d4c48; --gray-700:#3d3d3a; --gray-750:#30302e;
+  --gray-800:#262624; --gray-850:#1f1e1d; --gray-900:#1a1918; --gray-950:#141413;
+  --clay:#d97757; --clay-hover:#c6613f; --clay-dark:#c46849;
+  --cactus:#bcd1ca; --sky:#6a9bcc; --heather:#cbcadb; --plum:#827dbd;
+  --mineral:#629987; --peach:#ebc9b7;
+  --error:#bf4d43; --bubble:#dbeafe; --bubble-fg:#1d4ed8;
+
+  --bg-primary:var(--gray-050); --bg-secondary:var(--gray-100);
+  --bg-tertiary:var(--gray-150); --bg-overlay:var(--gray-000);
+  --fg-primary:var(--gray-950); --fg-secondary:var(--gray-750);
+  --fg-tertiary:var(--gray-600); --fg-muted:var(--gray-500);
+  --border-primary:var(--gray-400); --border-secondary:var(--gray-300);
+  --border-tertiary:var(--gray-200);
+
+  --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-sans:"Inter",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+
+  --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px;
+  --sp-32:32px; --sp-48:48px; --sp-64:64px; --sp-96:96px; --sp-128:128px;
+  --br-4:4px; --br-8:8px; --br-12:12px; --br-16:16px; --br-24:24px; --br-pill:999px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.04);
+  --shadow-md:0 4px 20px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.10);
+  --ease-out-expo:cubic-bezier(.19,1,.22,1);
+  --ease-out-power2:cubic-bezier(.25,1,.5,1);
+  --container:1440px;
+  --page-margin:clamp(2rem,2rem + 32*(100vw - 20rem)/1120,4rem);
+  --display-1:clamp(2.625rem,2.625rem + 30*(100vw - 20rem)/1120,4.5rem);
+  --display-2:clamp(2.25rem,2.25rem + 28*(100vw - 20rem)/1120,4rem);
+  --headline-3:clamp(1.75rem,1.75rem + 8*(100vw - 20rem)/1120,2.25rem);
+  --headline-5:clamp(1.25rem,1.25rem + 5*(100vw - 20rem)/1120,1.5625rem);
+  --body-large:clamp(1.1875rem,1.1875rem + 3*(100vw - 20rem)/1120,1.375rem);
+  --nav-height:128px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans); font-size:17px; line-height:1.6;
+  color:var(--fg-secondary); background:var(--bg-primary);
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--container);margin:0 auto;padding-left:var(--page-margin);padding-right:var(--page-margin)}
+h1,h2,h3,.serif{font-family:var(--font-serif);font-weight:500;color:var(--fg-primary)}
+h1{font-size:var(--display-1);line-height:1.1}
+h2{font-size:var(--display-2);line-height:1.2}
+h3{font-size:var(--headline-3);line-height:1.1}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+section{padding-bottom:var(--sp-128)}
+.section-head{text-align:center;max-width:860px;margin:0 auto var(--sp-64)}
+.section-head h2{font-size:clamp(2.125rem,2.125rem + 18*(100vw - 20rem)/1120,3.25rem)}
+.section-head p{color:var(--fg-tertiary);margin-top:var(--sp-16);font-size:var(--body-large)}
+.pictogram{display:block;margin:0 auto var(--sp-24);width:56px;height:56px;color:var(--fg-secondary)}
+.pictogram svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+code,.mono{font-family:var(--font-mono)}
+.inline-code{font-family:var(--font-mono);font-size:.82em;background:var(--bg-secondary);border-radius:var(--br-4);padding:1px 6px;color:var(--fg-secondary)}
+
+/* ============ 按钮体系 ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:var(--br-pill);font-size:15px;font-weight:500;
+  padding:12px 24px;min-height:44px;text-decoration:none;
+  transition:box-shadow .2s var(--ease-out-expo),color .2s var(--ease-out-expo),background-color .2s var(--ease-out-expo),border-color .2s var(--ease-out-expo);
+}
+.btn:focus-visible{outline:2px solid var(--clay-dark);outline-offset:2px}
+.btn-primary{background:var(--fg-primary);color:var(--bg-primary);box-shadow:0 0 0 0 var(--fg-primary)}
+.btn-primary:hover{box-shadow:0 0 0 2px var(--fg-primary)}
+.btn-secondary{background:var(--gray-200);color:var(--gray-650);box-shadow:0 0 0 0 var(--bg-secondary),0 0 0 0 var(--border-tertiary)}
+.btn-secondary:hover{color:var(--fg-primary);box-shadow:0 0 0 1px var(--bg-secondary),0 0 0 2px var(--border-tertiary)}
+.btn-outline{background:var(--bg-overlay);color:var(--fg-secondary);border:1px solid var(--border-secondary)}
+.btn-outline:hover{color:var(--fg-primary);border-color:var(--fg-primary)}
+.btn-clay{background:var(--clay-hover);color:var(--gray-000)}
+.btn-clay:hover{background:var(--clay-dark)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn-sm{padding:6px 16px;min-height:34px;font-size:13px}
+.btn-block{width:100%}
+
+/* ============ 徽章 / 芯片 ============ */
+.badge{display:inline-block;font-size:11px;font-weight:500;border-radius:var(--br-4);padding:1px 7px;line-height:1.6}
+.badge-blue{background:var(--bubble);color:var(--bubble-fg)}
+.badge-gray{background:var(--gray-200);color:var(--fg-tertiary)}
+.badge-clay{background:var(--peach);color:var(--clay-hover)}
+.chip{
+  display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;
+  background:var(--bg-secondary);border-radius:var(--br-8);padding:10px 16px;color:var(--fg-secondary);
+  box-shadow:0 0 0 1px var(--border-tertiary);
+}
+.chip .cmd{color:var(--clay)}
+.chip button{background:none;border:none;color:var(--fg-muted);display:flex;padding:2px}
+.chip button:hover{color:var(--fg-primary)}
+
+/* ============ 导航 ============ */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-primary);
+  animation:navSlideDown 1s var(--ease-out-power2) both;
+}
+.nav-main{border-bottom:1px solid var(--border-tertiary)}
+.nav-main .container{display:flex;align-items:center;gap:var(--sp-32);height:84px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .spark{color:var(--clay);font-size:24px;line-height:1}
+.brand .brand-name{font-family:var(--font-serif);font-size:24px;font-weight:600;color:var(--fg-primary)}
+.nav-links{display:flex;gap:var(--sp-24);list-style:none;margin-left:auto}
+.nav-links a,.nav-links button{
+  font-size:15px;color:var(--fg-secondary);text-decoration:none;background:none;border:none;
+  padding:6px 2px;transition:color .15s var(--ease-out-expo);
+}
+.nav-links a:hover,.nav-links button:hover{color:var(--fg-primary)}
+.nav-cta{display:flex;gap:var(--sp-12);align-items:center}
+.nav-breadcrumb{border-bottom:1px solid var(--border-tertiary);background:var(--bg-primary)}
+.nav-breadcrumb .container{display:flex;justify-content:space-between;align-items:center;height:44px;font-size:13px;color:var(--fg-tertiary)}
+.nav-breadcrumb a{text-decoration:none}
+.nav-breadcrumb a:hover{color:var(--fg-primary)}
+.nav-breadcrumb .sep{margin:0 8px;color:var(--gray-350)}
+@keyframes navSlideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ Hero ============ */
+.hero{padding-top:calc(var(--nav-height) + 64px)}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:var(--sp-48);align-items:center}
+.hero-copy p{font-size:var(--body-large);color:var(--fg-tertiary);margin:var(--sp-24) 0 var(--sp-32);max-width:30ch}
+.hero-actions{display:flex;flex-direction:column;gap:var(--sp-12);max-width:420px}
+.hero-copy .hero-note{font-size:12px;color:var(--fg-muted);margin-top:var(--sp-12)}
+
+/* 应用窗口模型 */
+.app-shell{
+  background:var(--bg-overlay);border-radius:var(--br-12);box-shadow:var(--shadow-lg);
+  display:grid;grid-template-columns:236px 1fr;overflow:hidden;border:1px solid var(--border-tertiary);
+  font-size:13px;
+}
+.app-side{border-right:1px solid var(--border-tertiary);padding:var(--sp-12);display:flex;flex-direction:column;gap:2px}
+.app-titlebar{display:flex;align-items:center;gap:6px;padding:6px 8px 14px}
+.app-titlebar .dot{width:10px;height:10px;border-radius:50%;background:var(--gray-300)}
+.app-titlebar .tools{margin-left:auto;display:flex;gap:8px;color:var(--gray-450)}
+.app-menu-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--br-6,6px);color:var(--fg-secondary);border-radius:6px}
+.app-menu-item:hover{background:var(--bg-tertiary)}
+.app-menu-item svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+.app-group{font-size:11px;color:var(--fg-muted);padding:12px 8px 4px}
+.app-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;color:var(--fg-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-row.active{background:var(--gray-200);color:var(--fg-primary)}
+.app-row .row-dot{width:6px;height:6px;border-radius:50%;background:var(--gray-400);flex:none}
+.app-row .row-dot.working{background:var(--clay);animation:dotBlink 1.2s ease-in-out infinite}
+.app-user{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 8px 4px;border-top:1px solid var(--border-tertiary);color:var(--fg-secondary)}
+.app-user .avatar{width:20px;height:20px;border-radius:50%;background:var(--fg-primary);color:var(--bg-primary);font-size:10px;display:flex;align-items:center;justify-content:center}
+.app-main{padding:var(--sp-16) var(--sp-24);display:flex;flex-direction:column;gap:var(--sp-12)}
+.app-crumb{font-size:13px;color:var(--fg-primary);font-weight:500}
+.app-crumb .muted{color:var(--fg-muted);font-weight:400}
+.app-bubble{background:var(--bubble);color:var(--bubble-fg);border-radius:var(--br-8);padding:10px 14px;font-size:13px;line-height:1.55}
+.app-text{font-size:13px;color:var(--fg-secondary);line-height:1.6}
+.app-meta{font-size:12px;color:var(--fg-muted)}
+.app-input{
+  margin-top:auto;border:1px solid var(--border-tertiary);border-radius:var(--br-8);
+  padding:10px 14px;color:var(--fg-muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;
+}
+.app-input-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-muted)}
+.app-input-row .model{display:flex;gap:12px;align-items:center}
+
+/* 星芒精灵（84 帧 / 5.04s / steps） */
+.spark-viewport{width:16px;height:16px;overflow:hidden;display:inline-block;flex:none}
+.spark-strip{display:flex;flex-direction:column;animation:sparkSpin 5.04s steps(84,jump-none) infinite;will-change:transform}
+.spark-strip span{height:16px;line-height:16px;font-size:14px;color:var(--clay);display:block;text-align:center}
+.spark-viewport.small{width:14px;height:14px}
+.spark-viewport.small .spark-strip span{height:14px;line-height:14px;font-size:12px}
+.spark-viewport.small .spark-strip{animation-duration:1.2s;animation-timing-function:steps(8,jump-none)}
+@keyframes sparkSpin{to{transform:translateY(calc(-100%*(var(--frames) - 1)/var(--frames)))}}
+@keyframes dotBlink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* 平台 tiles */
+.ways{margin-top:var(--sp-64);text-align:center}
+.ways-label{font-size:15px;color:var(--fg-tertiary);margin-bottom:var(--sp-16)}
+.ways-row{display:flex;gap:var(--sp-12);justify-content:center;flex-wrap:wrap}
+.way-tile{
+  width:88px;padding:14px 8px 10px;background:var(--bg-secondary);border-radius:var(--br-12);
+  border:1px solid var(--border-tertiary);font-size:11px;color:var(--fg-tertiary);
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;
+  transition:border-color .2s var(--ease-out-expo),background-color .2s var(--ease-out-expo);
+}
+.way-tile:hover{border-color:var(--border-secondary);background:var(--bg-tertiary)}
+.way-tile svg{width:22px;height:22px;stroke:var(--fg-secondary);fill:none;stroke-width:1.5}
+
+/* ============ Logo 墙 ============ */
+.logo-wall{border-top:1px solid var(--border-tertiary);border-bottom:1px solid var(--border-tertiary);padding:var(--sp-48) 0}
+.logo-wall .container{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-32);flex-wrap:wrap}
+.client-logo{font-size:20px;font-weight:600;color:var(--gray-550);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.client-logo .serif{font-size:22px}
+
+/* ============ 定价 ============ */
+.segmented{
+  display:inline-flex;background:var(--bg-tertiary);border-radius:var(--br-pill);padding:4px;gap:2px;
+  margin:0 auto var(--sp-48);
+}
+.segmented-wrap{text-align:center}
+.segmented button{
+  border:none;background:transparent;border-radius:var(--br-pill);padding:8px 20px;font-size:14px;
+  color:var(--fg-tertiary);transition:background-color .2s,color .2s;display:flex;align-items:center;gap:6px;
+}
+.segmented button[aria-selected="true"]{background:var(--bg-overlay);color:var(--fg-primary);box-shadow:var(--shadow-sm)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-24);max-width:1000px;margin:0 auto}
+.price-card{
+  background:var(--bg-overlay);border:1px solid var(--border-tertiary);border-radius:var(--br-16);
+  padding:var(--sp-32);display:flex;flex-direction:column;gap:var(--sp-16);
+}
+.price-card.raise{animation:cardRaise .4s var(--ease-out-power2) both}
+.price-card .pictogram{margin:0;width:44px;height:44px}
+.price-card p{font-size:15px;color:var(--fg-tertiary)}
+.price-line{font-size:32px;font-weight:600;color:var(--fg-primary);font-family:var(--font-serif)}
+.price-note{font-size:12px;color:var(--fg-muted)}
+.price-card .btn{margin-top:auto}
+@keyframes cardRaise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.plan-banner{
+  max-width:1000px;margin:var(--sp-24) auto 0;background:var(--bg-overlay);border:1px solid var(--border-tertiary);
+  border-radius:var(--br-16);padding:var(--sp-24) var(--sp-32);
+}
+.plan-banner .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-12);font-size:15px}
+.plan-banner .head strong{color:var(--fg-primary);font-weight:600}
+.plan-banner .head a{font-size:13px;color:var(--fg-tertiary)}
+.plan-feats{display:flex;gap:var(--sp-24);flex-wrap:wrap;font-size:13px;color:var(--fg-tertiary)}
+.plan-feats span::before{content:"✓";margin-right:8px;color:var(--mineral)}
+.pricing-fineprint{text-align:center;font-size:12px;color:var(--fg-muted);margin-top:var(--sp-24);max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ============ Changelog ============ */
+.changelog-grid{display:grid;grid-template-columns:4fr 8fr;gap:var(--sp-64);min-height:700px}
+.changelog-left{position:sticky;top:calc(var(--nav-height) + 32px);align-self:start}
+.changelog-left .pictogram{margin:0 0 var(--sp-16)}
+.changelog-left h3{font-size:var(--headline-5);margin-bottom:var(--sp-24)}
+.changelog-list{display:flex;flex-direction:column}
+.changelog-item{padding:var(--sp-32) 0;border-top:1px solid var(--border-tertiary)}
+.changelog-item:first-child{border-top:none;padding-top:0}
+.changelog-item p{font-size:17px;color:var(--fg-secondary)}
+.changelog-item p strong{font-family:var(--font-serif);color:var(--fg-primary);font-weight:600}
+.changelog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-muted);margin-top:var(--sp-12)}
+
+/* ============ 终端剧场 ============ */
+.terminal-section{background:var(--bg-overlay);padding-top:var(--sp-96)}
+.cta-row{display:flex;gap:var(--sp-12);justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:var(--sp-16)}
+.cta-sub{text-align:center;font-size:13px;color:var(--fg-muted);margin-bottom:var(--sp-64)}
+.cta-sub a{color:var(--fg-tertiary)}
+.terminal-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--sp-48);align-items:start}
+.term-tabs{display:inline-flex;background:var(--bg-tertiary);border-radius:var(--br-pill);padding:4px;gap:2px;margin-bottom:var(--sp-16)}
+.term-tabs button{
+  border:none;background:transparent;border-radius:var(--br-pill);padding:7px 16px;font-size:13px;color:var(--fg-tertiary);
+  display:flex;align-items:center;gap:6px;transition:background-color .2s,color .2s;
+}
+.term-tabs button[aria-selected="true"]{background:var(--bg-overlay);color:var(--fg-primary);box-shadow:var(--shadow-sm)}
+.terminal{
+  background:var(--gray-800);border-radius:var(--br-12);overflow:hidden;box-shadow:var(--shadow-lg);
+  font-family:var(--font-mono);font-size:13px;line-height:1.7;
+}
+.term-titlebar{display:flex;gap:6px;padding:12px 16px;background:var(--gray-850)}
+.term-titlebar .dot{width:10px;height:10px;border-radius:50%;background:var(--gray-600)}
+.term-body{padding:var(--sp-24);min-height:380px;color:var(--gray-250)}
+.term-line{margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
+.term-line.user{color:var(--gray-050)}
+.term-line.user::before{content:"❯ ";color:var(--clay)}
+.term-line.work{color:var(--gray-400);display:flex;align-items:baseline;gap:8px}
+.term-line.text{color:var(--gray-300)}
+.term-line.code{color:var(--cactus)}
+.term-line .caret{display:inline-block;width:7px;height:14px;background:var(--gray-300);vertical-align:-2px;animation:caretBlink 1s steps(2) infinite}
+@keyframes caretBlink{50%{opacity:.3}}
+.term-feature{margin-bottom:var(--sp-32)}
+.term-feature h3{font-size:var(--headline-5);margin-bottom:var(--sp-8)}
+.term-feature p{font-size:15px;color:var(--fg-tertiary)}
+
+/* ============ 媒体卡 ============ */
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-24)}
+.media-card{background:var(--bg-overlay);border:1px solid var(--border-tertiary);border-radius:var(--br-16);overflow:hidden;transition:border-color .2s var(--ease-out-expo)}
+.media-card:hover{border-color:var(--border-secondary)}
+.media-stage{height:240px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.media-stage svg.arcs{position:absolute;inset:0;width:100%;height:100%;stroke:rgba(255,255,255,.5);fill:none;stroke-width:1.5}
+.media-stage.clay{background:var(--clay)}
+.media-stage.cream{background:var(--gray-200)}
+.media-stage.cream svg.arcs{stroke:rgba(0,0,0,.08)}
+.media-stage.sky{background:var(--sky)}
+.mini-term{
+  width:82%;height:82%;background:var(--gray-800);border-radius:10px 10px 0 0;padding:14px 16px;
+  font-family:var(--font-mono);font-size:11px;line-height:1.8;color:var(--gray-300);position:relative;
+}
+.mini-term .dots{display:flex;gap:5px;margin-bottom:10px}
+.mini-term .dots i{width:7px;height:7px;border-radius:50%;background:var(--gray-600)}
+.mini-term .hl{color:var(--clay)}
+.mini-term .ok{color:var(--cactus)}
+.mini-app{
+  width:82%;height:82%;background:var(--bg-overlay);border-radius:10px 10px 0 0;padding:14px 16px;position:relative;
+  font-size:11px;color:var(--fg-tertiary);
+}
+.mini-app .title{font-family:var(--font-serif);font-size:14px;color:var(--fg-primary);margin-bottom:8px}
+.mini-app .field{border:1px solid var(--border-tertiary);border-radius:6px;padding:6px 10px;margin-bottom:6px;color:var(--fg-muted)}
+.mini-app .row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--bg-secondary)}
+.media-body{padding:var(--sp-24)}
+.media-body h3{font-size:20px;margin-bottom:var(--sp-8)}
+.media-body p{font-size:15px;color:var(--fg-tertiary);margin-bottom:var(--sp-16)}
+.media-body .chips{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============ CTA 横幅 ============ */
+.cta-banner{
+  background:var(--bg-overlay);border-radius:var(--br-24);box-shadow:var(--shadow-md);
+  padding:var(--sp-64);display:flex;align-items:center;gap:var(--sp-32);
+}
+.cta-banner .pictogram{margin:0;flex:none}
+.cta-banner h3{font-size:var(--headline-3)}
+.cta-banner .actions{margin-left:auto;display:flex;gap:var(--sp-12);flex:none}
+
+/* ============ 引言 ============ */
+.quote-list{max-width:1000px;margin:0 auto}
+.quote-item{display:grid;grid-template-columns:3fr 9fr;gap:var(--sp-48);padding:var(--sp-48) 0;border-top:1px solid var(--border-tertiary)}
+.quote-item:first-child{border-top:none}
+.quote-item blockquote{font-size:19px;line-height:1.6;color:var(--fg-secondary)}
+.quote-item .who{font-size:13px;color:var(--fg-muted);margin:var(--sp-16) 0}
+
+/* ============ 集成 ============ */
+.integrations-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--sp-64);align-items:center}
+.logo-board{background:var(--bg-tertiary);border-radius:var(--br-24);padding:var(--sp-48);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-32) var(--sp-24)}
+.logo-board .client-logo{font-size:17px;justify-content:center}
+.integrations-copy h3{margin-bottom:var(--sp-16)}
+.integrations-copy p{font-size:15px;color:var(--fg-tertiary)}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-top:1px solid var(--border-tertiary)}
+.faq-item:last-child{border-bottom:1px solid var(--border-tertiary)}
+.faq-q{
+  width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-16);
+  padding:var(--sp-24) 0;text-align:left;font-family:var(--font-serif);font-size:19px;font-weight:500;color:var(--fg-primary);
+}
+.faq-q .plus{font-family:var(--font-sans);font-size:20px;color:var(--fg-tertiary);transition:transform .3s var(--ease-out-power2);flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-out-power2)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{font-size:15px;color:var(--fg-tertiary);padding-bottom:var(--sp-24);max-width:60ch}
+
+/* ============ 资源卡 ============ */
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-24);max-width:1100px;margin:0 auto}
+.resource-card{
+  background:var(--bg-overlay);border:1px solid var(--border-tertiary);border-radius:var(--br-12);
+  padding:var(--sp-24);min-height:150px;display:flex;flex-direction:column;text-decoration:none;
+  transition:border-color .2s var(--ease-out-expo);
+}
+.resource-card:hover{border-color:var(--border-secondary)}
+.resource-card h3{font-size:17px;line-height:1.4}
+.resource-card .meta{margin-top:auto;font-size:12px;color:var(--fg-muted);display:flex;align-items:center;gap:6px}
+
+/* ============ 深色区（Newsletter / Footer） ============ */
+.theme-dark{background:var(--gray-950);color:var(--gray-300)}
+.theme-dark h2,.theme-dark h3{color:var(--gray-050)}
+.newsletter{padding:var(--sp-128) 0}
+.newsletter-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--sp-64);align-items:center}
+.newsletter-copy h2{font-size:var(--display-2);margin-bottom:var(--sp-16)}
+.newsletter-copy .sub{color:var(--gray-450);margin-bottom:var(--sp-32)}
+.newsletter-copy .cta-row{justify-content:flex-start;margin-bottom:var(--sp-12)}
+.newsletter-copy .chip{background:var(--gray-850);color:var(--gray-300);box-shadow:0 0 0 1px var(--gray-700)}
+.newsletter-copy .fine{font-size:13px;color:var(--gray-500)}
+.newsletter-copy .fine a{color:var(--gray-400)}
+.newsletter-card{background:var(--gray-850);border-radius:var(--br-16);padding:var(--sp-32)}
+.newsletter-card .pictogram{margin:0 0 var(--sp-16);color:var(--gray-300);width:44px;height:44px}
+.newsletter-card h3{font-size:var(--headline-5);margin-bottom:var(--sp-8)}
+.newsletter-card p{font-size:15px;color:var(--gray-450);margin-bottom:var(--sp-24)}
+.email-field{
+  display:flex;align-items:center;background:var(--gray-800);border:1px solid var(--gray-700);
+  border-radius:var(--br-8);padding:6px 6px 6px 16px;gap:8px;
+}
+.email-field input{
+  flex:1;background:none;border:none;color:var(--gray-100);font-size:14px;font-family:inherit;outline:none;min-width:0;
+}
+.email-field input::placeholder{color:var(--gray-500)}
+.email-field:focus-within{border-color:var(--clay-dark)}
+.email-field .send{
+  width:34px;height:34px;border-radius:50%;border:none;background:var(--gray-600);color:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;flex:none;transition:background-color .2s;
+}
+.email-field .send:hover{background:var(--clay-hover)}
+.newsletter-card .privacy{font-size:12px;color:var(--gray-500);margin:var(--sp-16) 0 0}
+
+.site-footer{padding:var(--sp-96) 0 var(--sp-48);border-top:1px solid var(--gray-800)}
+.footer-top{display:grid;grid-template-columns:4fr 8fr;gap:var(--sp-64);margin-bottom:var(--sp-64)}
+.footer-brand .brand .brand-name{color:var(--gray-050)}
+.footer-ask{
+  margin-top:var(--sp-24);display:flex;align-items:center;background:var(--gray-850);border:1px solid var(--gray-700);
+  border-radius:var(--br-8);padding:6px 6px 6px 16px;max-width:300px;gap:8px;
+}
+.footer-ask input{flex:1;background:none;border:none;outline:none;color:var(--gray-100);font-size:13px;font-family:inherit;min-width:0}
+.footer-ask input::placeholder{color:var(--gray-500)}
+.footer-ask .send{width:30px;height:30px;border-radius:50%;border:none;background:var(--clay-hover);color:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-32)}
+.footer-col h4{font-size:13px;font-weight:500;color:var(--gray-500);margin-bottom:var(--sp-16)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{font-size:14px;color:var(--gray-250);text-decoration:none;transition:color .15s}
+.footer-col a:hover{color:var(--gray-050)}
+.footer-legal{border-top:1px solid var(--gray-800);padding-top:var(--sp-32);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-24);flex-wrap:wrap;font-size:12px;color:var(--gray-500)}
+.footer-legal .wordmark{font-size:16px;font-weight:600;letter-spacing:.14em;color:var(--gray-400)}
+.footer-social{display:flex;gap:var(--sp-16);align-items:center}
+.footer-social svg{width:16px;height:16px;stroke:var(--gray-450);fill:none;stroke-width:1.5}
+.lang-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gray-700);border-radius:var(--br-pill);padding:8px 16px;font-size:13px;color:var(--gray-300);background:none}
+
+/* ============ 响应式 ============ */
+@media (max-width:1024px){
+  .hero-grid,.terminal-grid,.changelog-grid,.integrations-grid,.newsletter-grid,.footer-top{grid-template-columns:1fr}
+  .changelog-left{position:static}
+  .changelog-grid{min-height:0}
+  .media-grid,.resource-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .quote-item{grid-template-columns:1fr;gap:var(--sp-16)}
+  section{padding-bottom:var(--sp-64)}
+  .hero{padding-top:calc(var(--nav-height) + 32px)}
+}
+@media (max-width:768px){
+  .pricing-grid,.media-grid,.resource-grid,.footer-cols{grid-template-columns:1fr}
+  .app-shell{grid-template-columns:1fr}
+  .app-side{display:none}
+  .cta-banner{flex-direction:column;text-align:center;padding:var(--sp-32)}
+  .cta-banner .actions{margin-left:0}
+  .logo-board{grid-template-columns:1fr 1fr;padding:var(--sp-24)}
+  .nav-breadcrumb{display:none}
+  :root{--nav-height:84px}
+  .ways-row{display:grid;grid-template-columns:repeat(4,1fr)}
+  .way-tile{width:auto}
+}
+
+/* ============ 降级 ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .spark-strip{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="site-header">
+  <div class="nav-main">
+    <div class="container">
+      <a class="brand" href="#top"><span class="spark">✳</span><span class="brand-name">Demo</span></a>
+      <ul class="nav-links">
+        <li><button type="button">Product ⌄</button></li>
+        <li><button type="button">Developers ⌄</button></li>
+        <li><button type="button">Enterprise ⌄</button></li>
+        <li><button type="button">Resources ⌄</button></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">Login</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-outline btn-sm" href="#newsletter">Contact sales</a>
+        <a class="btn btn-primary btn-sm" href="#pricing">Try Demo</a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-breadcrumb">
+    <div class="container">
+      <nav aria-label="面包屑"><a href="#top">Product</a><span class="sep">/</span><span>Demo Code</span></nav>
+      <a href="#features">Explore here ⌄</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Demo Code</h1>
+        <p>把一个 bug、一次测试或一场跨天迁移交给 Demo。权限由你设定，随时在桌面、终端、IDE 或网页上督导与审查。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-block" href="#pricing">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-secondary btn-block" href="#resources">Read documentation ↗</a>
+        </div>
+        <p class="hero-note">Available for macOS, Linux, and Windows.（示例文案，均为测试数据）</p>
+      </div>
+
+      <div class="app-shell" aria-label="桌面应用窗口示意">
+        <aside class="app-side">
+          <div class="app-titlebar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="tools">◫ ← →</span>
+          </div>
+          <div class="app-menu-item"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg>New</div>
+          <div class="app-menu-item"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 6h12"/></svg>Projects <span class="badge badge-blue">New</span></div>
+          <div class="app-menu-item"><svg viewBox="0 0 16 16"><path d="M3 13V5l5-3 5 3v8"/><path d="M6 13V9h4v4"/></svg>Artifacts</div>
+          <div class="app-menu-item"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 7h12"/></svg>Customize</div>
+          <div class="app-group">Pinned</div>
+          <div class="app-row"><span class="row-dot"></span>Add a dark mode toggle to settings</div>
+          <div class="app-group">Scheduled</div>
+          <div class="app-row"><span class="row-dot"></span>Weekly dependency audit</div>
+          <div class="app-group">Recents</div>
+          <div class="app-row active"><span class="row-dot working"></span>Fix the double-charge bug in checkout</div>
+          <div class="app-row"><span class="row-dot"></span>Write tests for the payments module</div>
+          <div class="app-row"><span class="row-dot"></span>Explain what this repo does</div>
+          <div class="app-user"><span class="avatar">S</span>Susan Sample ⌄</div>
+        </aside>
+        <div class="app-main">
+          <div class="app-crumb">acme-storefront <span class="muted">/ Fix the double-charge bug in checkout ⌄</span></div>
+          <div class="app-bubble">We're seeing duplicate charges when customers double-click the pay button. Can you find and fix it?（测试对话）</div>
+          <p class="app-text">I can reproduce it: the checkout form fires two <span class="inline-code">POST /charges</span> requests when the button is clicked twice before the first response lands.</p>
+          <p class="app-meta">Read 3 files, searched the checkout flow ›</p>
+          <p class="app-meta">Ran agent · Reproduce the double-submit against a test charge</p>
+          <p class="app-text">Root cause: <span class="inline-code">createCharge()</span> generates a new idempotency key per call instead of per checkout session. Fixing that and disabling the button while a charge is in flight.</p>
+          <div class="app-input">Describe a task or ask a question <span>↵</span></div>
+          <div class="app-input-row">
+            <span>+ ◎ ⌄ Auto</span>
+            <span class="model">Demo 5 · Extra high
+              <span class="spark-viewport" data-frames="84" aria-hidden="true"><span class="spark-strip"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ways">
+      <p class="ways-label">Other ways to use Demo Code:</p>
+      <div class="ways-row">
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Terminal</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>Web</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>iOS</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4"/></svg>Android</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15c-2 0-2-3 0-3h6c2 0 2 3 0 3M9 9h.01M15 9h.01"/></svg>Git Host</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8 4-8z"/></svg>Code Editor</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>IDE</a>
+        <a class="way-tile" href="#features"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg>Team Chat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Logo 墙 ===== -->
+<div class="logo-wall">
+  <div class="container">
+    <span class="client-logo"><span class="serif">northbeam</span> ↗</span>
+    <span class="client-logo">LOOPWORK</span>
+    <span class="client-logo"><span class="serif">Papertrail</span></span>
+    <span class="client-logo">▲ vertexlab</span>
+    <span class="client-logo"><span class="serif">quill&amp;co</span></span>
+  </div>
+</div>
+
+<!-- ===== 定价 ===== -->
+<section id="pricing" style="padding-top:var(--sp-96)">
+  <div class="container">
+    <div class="section-head">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><path d="M28 44V26"/><path d="M28 26c0-8 6-14 14-14 0 8-6 14-14 14zM28 30c0-6-5-10-11-10 0 6 5 10 11 10z"/><path d="M18 44h20l-2 6H20z"/></svg></span>
+      <h2>Get started with Demo Code</h2>
+    </div>
+    <div class="segmented-wrap">
+      <div class="segmented" role="tablist" aria-label="定价方案">
+        <button role="tab" aria-selected="true" data-plan="team">❖ Team &amp; Enterprise</button>
+        <button role="tab" aria-selected="false" data-plan="individual">◉ Individual</button>
+      </div>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+    <div class="plan-banner">
+      <div class="head"><strong id="planBannerTitle">Available on Team and Enterprise</strong><a href="#faq">See all features and pricing</a></div>
+      <div class="plan-feats" id="planFeats">
+        <span>Code Review</span><span>Demo Code on web and mobile</span><span>Demo Cowork</span><span>Demo Design, Slides, and Docs</span>
+      </div>
+    </div>
+    <p class="pricing-fineprint">Usage limits apply. Prices shown don't include applicable tax. Price and plans are subject to change.（示例定价，均为测试数据）</p>
+  </div>
+</section>
+
+<!-- ===== Changelog ===== -->
+<section id="changelog">
+  <div class="container">
+    <div class="changelog-grid">
+      <div class="changelog-left">
+        <span class="pictogram"><svg viewBox="0 0 56 56"><path d="M14 42L28 14l6 22z"/><path d="M38 18l4-4M42 26h6M36 10l1-5"/><circle cx="46" cy="12" r="1.5"/><circle cx="50" cy="22" r="1.5"/></svg></span>
+        <h3>Latest feature<br>announcements</h3>
+        <a class="btn btn-secondary btn-sm" href="#resources">View changelog ↗</a>
+      </div>
+      <div class="changelog-list">
+        <article class="changelog-item">
+          <p><strong>Code Review:</strong> Catch more bugs before they reach production. Now generally available for Team and Enterprise.</p>
+          <div class="changelog-meta"><span>◈ Blog</span><span>Oct 15, 2026</span></div>
+        </article>
+        <article class="changelog-item">
+          <p><strong>Mods:</strong> Change how Demo Code behaves and looks with a few lines of TypeScript. Available in the CLI and desktop app.</p>
+          <div class="changelog-meta"><span>◈ Blog</span><span>Oct 1, 2026</span></div>
+        </article>
+        <article class="changelog-item">
+          <p><strong>Projects:</strong> Group related coding sessions so you can run and easily supervise multiple agents at once. Available on Demo Code Desktop.</p>
+          <div class="changelog-meta"><span>◈ Blog</span><span>Sep 17, 2026</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 终端剧场 ===== -->
+<section id="features" class="terminal-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><rect x="10" y="20" width="36" height="24" rx="3"/><path d="M20 20v-6a4 4 0 014-4h8a4 4 0 014 4v6"/><path d="M22 30h4M30 30h4"/></svg></span>
+      <h2>What Demo Code can take on</h2>
+      <p>Demo Code builds the plan, asks clarifying questions, and handles work that runs for hours or days.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get Demo Code ⌄</a>
+      <span class="chip"><span><span class="cmd">irm</span> https://demo.example/install.ps1 | <span style="color:var(--sky)">iex</span></span><button type="button" aria-label="复制命令" onclick="copyCmd(this)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h2"/></svg></button></span>
+    </div>
+    <p class="cta-sub">Or read the <a href="#resources">documentation</a></p>
+
+    <div class="terminal-grid">
+      <div>
+        <div class="term-tabs" role="tablist" aria-label="终端会话脚本">
+          <button role="tab" aria-selected="true" data-script="onboarding">◌ Onboarding</button>
+          <button role="tab" aria-selected="false" data-script="triage">◫ Triage issues</button>
+          <button role="tab" aria-selected="false" data-script="migrate">◧ Migrate code</button>
+        </div>
+        <div class="terminal">
+          <div class="term-titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="term-body" id="termBody" aria-live="polite"></div>
+        </div>
+      </div>
+      <div>
+        <div class="term-feature">
+          <h3>Code onboarding</h3>
+          <p>Demo Code maps and explains large codebases in a few seconds. It uses agentic search to understand project structure and dependencies without you having to manually select context files.</p>
+        </div>
+        <div class="term-feature">
+          <h3>Turn issues into PRs</h3>
+          <p>Stop bouncing between tools. Demo Code works with your git host and your command line tools to read issues, write code, run tests, and open pull requests.</p>
+        </div>
+        <div class="term-feature">
+          <h3>Run multi-hour refactors and migrations</h3>
+          <p>Demo Code is designed to follow imports across the repo, run your tests, and keep going when something breaks, checking with you when it needs a decision.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 媒体卡 ===== -->
+<section id="media">
+  <div class="container">
+    <div class="section-head">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><rect x="8" y="12" width="40" height="32" rx="3"/><path d="M8 20h40"/><path d="M22 30l-5 4 5 4M34 30l5 4-5 4M30 28l-4 12"/></svg></span>
+      <h2>Meets you where you code</h2>
+    </div>
+    <div class="media-grid">
+      <article class="media-card">
+        <div class="media-stage clay">
+          <svg class="arcs" viewBox="0 0 300 240" preserveAspectRatio="none"><path d="M-20 200 Q150 120 320 210"/><path d="M-20 60 Q160 -20 320 70"/><circle cx="260" cy="40" r="30"/></svg>
+          <div class="mini-term">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div><span class="hl">✳ Welcome to Demo Code!</span></div>
+            <div>while(curious) {</div>
+            <div>&nbsp;&nbsp;question_everything();</div>
+            <div>&nbsp;&nbsp;dig_deeper();</div>
+            <div>&nbsp;&nbsp;if (stuck) {</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">keep_thinking();</span></div>
+            <div>&nbsp;&nbsp;}</div>
+            <div>}</div>
+            <div><span class="hl">✳ Simmering…</span></div>
+          </div>
+        </div>
+        <div class="media-body">
+          <h3>Start in your terminal</h3>
+          <p>Super powerful terminal integration. Works with all your CLI tools alongside popular IDEs.</p>
+          <div class="chips"><span class="chip" style="padding:6px 12px;font-size:12px"><span><span class="cmd">irm</span> https://demo.example/install.ps1</span></span></div>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="media-stage cream">
+          <svg class="arcs" viewBox="0 0 300 240" preserveAspectRatio="none"><path d="M-20 190 Q150 110 320 200"/><path d="M-20 50 Q160 -30 320 60"/></svg>
+          <div class="mini-term">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div style="color:var(--gray-400)">can you add tests for this file?</div>
+            <div><span class="ok">● Read</span> localizationUtils.ts</div>
+            <div><span class="ok">● Write</span> {src/test/localization…}</div>
+            <div style="background:rgba(188,209,202,.15);border-left:2px solid var(--cactus);padding-left:8px">import { formatDate, translateKey }<br>describe('localizationUtils', () =&gt; {</div>
+            <div><span class="hl">✳ Pondering…</span></div>
+          </div>
+        </div>
+        <div class="media-body">
+          <h3>Integrate with your editor</h3>
+          <p>Native extensions for popular editors and IDE families, right inside your workspace.</p>
+          <div class="chips"><span class="badge badge-gray" style="padding:6px 14px;font-size:12px">Code Editor</span><span class="badge badge-gray" style="padding:6px 14px;font-size:12px">IDE Suite</span></div>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="media-stage sky">
+          <svg class="arcs" viewBox="0 0 300 240" preserveAspectRatio="none"><path d="M-20 200 Q150 120 320 210"/><path d="M-20 60 Q160 -20 320 70"/></svg>
+          <div class="mini-app">
+            <div class="title">Demo Code</div>
+            <div class="field">Ready to code…</div>
+            <div class="field">◈ acme/production/apps</div>
+            <div class="row"><span>Sessions</span><span>main</span></div>
+            <div class="row"><span>Update</span><span>nate/module-ui-fix</span></div>
+            <div class="row"><span>Overview</span><span>susan/onboarding-review</span></div>
+            <div class="row"><span>Changes</span><span>nate/gui-observer</span></div>
+          </div>
+        </div>
+        <div class="media-body">
+          <h3>Access anywhere</h3>
+          <p>Quick access from browser, mobile app, or desktop. Great for parallel work or on-the-go coding.</p>
+          <div class="chips"><span class="badge badge-gray" style="padding:6px 14px;font-size:12px">Open in browser</span><span class="badge badge-gray" style="padding:6px 14px;font-size:12px">Download app</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA 横幅 ===== -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-banner">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><path d="M10 14h24v16H20l-6 6v-6h-4z"/><path d="M26 26h20v14h-4v6l-6-6H26z"/></svg></span>
+      <h3>Kick off coding tasks in Team Chat</h3>
+      <div class="actions">
+        <a class="btn btn-secondary" href="#newsletter">Add to Chat</a>
+        <a class="btn btn-outline" href="#faq">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 引言 ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head"><h2>What developers are saying</h2></div>
+    <div class="quote-list">
+      <div class="quote-item">
+        <span class="client-logo"><span class="serif">northbeam</span> ↗</span>
+        <div>
+          <blockquote>“Demo Code has dramatically accelerated our team's coding efficiency. I can now write analysis code in a notebook and ask Demo to convert it into a production pipeline. This saves 1–2 days of routine work per model.”（测试引言）</blockquote>
+          <p class="who">A. Biryukov, Staff Software Engineer</p>
+          <a class="btn btn-outline btn-sm" href="#resources">Read story</a>
+        </div>
+      </div>
+      <div class="quote-item">
+        <span class="client-logo">LOOPWORK</span>
+        <div>
+          <blockquote>“With Demo, we're not just automating support — we're elevating it to truly human quality. This lets our teams think more strategically about customer experience.”（测试引言）</blockquote>
+          <p class="who">F. Reid, VP of AI</p>
+          <a class="btn btn-outline btn-sm" href="#resources">Read story</a>
+        </div>
+      </div>
+      <div class="quote-item">
+        <span class="client-logo"><span class="serif">Papertrail</span></span>
+        <div>
+          <blockquote>“Demo Code is moving our team up a level: we decide what needs to happen, and smooth the process so it can build and verify end-to-end. A big part of my job now is keeping as many instances busy as possible.”（测试引言）</blockquote>
+          <p class="who">S. Last, Co-founder</p>
+          <a class="btn btn-outline btn-sm" href="#resources">Read story</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 集成 ===== -->
+<section id="integrations">
+  <div class="container">
+    <div class="integrations-grid">
+      <div class="logo-board">
+        <span class="client-logo">◮ SENTRYX</span>
+        <span class="client-logo">▲ Verceil</span>
+        <span class="client-logo">◈ DATADOGG</span>
+        <span class="client-logo">❦ MongoLeaf</span>
+        <span class="client-logo">▲ ATLASIAN</span>
+        <span class="client-logo">⬡ Terraforge</span>
+        <span class="client-logo">⎈ kubernettes</span>
+        <span class="client-logo">✦ elastiq</span>
+        <span class="client-logo">◍ strippe</span>
+        <span class="client-logo">◐ dynatrace+</span>
+        <span class="client-logo">⬢ newrelic+</span>
+        <span class="client-logo">⬣ GitLab+</span>
+      </div>
+      <div class="integrations-copy">
+        <h3>Connects with your favorite command line tools</h3>
+        <p>Your terminal is where real work happens. Demo Code connects with the tools that power development — deployment, databases, monitoring, version control. Rather than adding another interface to juggle, it enhances your existing stack.（示例文案）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="18"/><path d="M22 22c0-4 3-6 6-6s6 2 6 6c0 3-3 4-6 6v3"/><circle cx="28" cy="38" r="1.2"/></svg></span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How do I get started with Demo?<span class="plus">+</span></button><div class="faq-a"><div><p>Install the CLI with one command, sign in with your Demo account, and run your first task in any repository.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What kind of tasks can Demo Code handle?<span class="plus">+</span></button><div class="faq-a"><div><p>Bug fixes, tests, refactors, migrations, codebase explanations, and multi-hour agentic work with your review at each decision point.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How does Demo Code work with my existing tools?<span class="plus">+</span></button><div class="faq-a"><div><p>It runs alongside your terminal, editor, and git host, calling the same CLI tools you already use.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Is Demo Code secure?<span class="plus">+</span></button><div class="faq-a"><div><p>You set permissions per session; commands and file edits require approval unless you explicitly allow them.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What are the system requirements?<span class="plus">+</span></button><div class="faq-a"><div><p>macOS, Linux, or Windows with a modern terminal. 4 GB RAM recommended.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-selected="false" aria-expanded="false">How much does Demo Code cost?<span class="plus">+</span></button><div class="faq-a"><div><p>Included with Demo Pro and Team plans; usage limits apply. See pricing above.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Does Demo Code work with the desktop app?<span class="plus">+</span></button><div class="faq-a"><div><p>Yes — sessions sync between CLI, desktop, and web so you can steer from anywhere.（测试答案）</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What is fast mode?<span class="plus">+</span></button><div class="faq-a"><div><p>Fast mode routes simple tasks to a smaller model for quicker responses.（测试答案）</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 资源 ===== -->
+<section id="resources">
+  <div class="container">
+    <div class="section-head">
+      <span class="pictogram"><svg viewBox="0 0 56 56"><circle cx="28" cy="14" r="4"/><circle cx="14" cy="28" r="4"/><circle cx="42" cy="28" r="4"/><circle cx="20" cy="42" r="4"/><circle cx="36" cy="42" r="4"/><path d="M28 18v6M25 17l-8 8M31 17l8 8M18 28h20M16 31l3 8M40 31l-3 8M24 42h8"/></svg></span>
+      <h2>Get the technical rundown</h2>
+    </div>
+    <div class="resource-grid">
+      <a class="resource-card" href="#top"><h3>Demo Code documentation</h3><span class="meta">◈ Developer docs</span></a>
+      <a class="resource-card" href="#top"><h3>Common workflows</h3><span class="meta">◈ Developer docs</span></a>
+      <a class="resource-card" href="#top"><h3>Using DEMO.md files</h3><span class="meta">◈ Blog</span></a>
+      <a class="resource-card" href="#top"><h3>Introduction to agentic coding</h3><span class="meta">◈ Blog</span></a>
+      <a class="resource-card" href="#top"><h3>How Demo teams use Demo Code</h3><span class="meta">↗ Blog</span></a>
+      <a class="resource-card" href="#top"><h3>Fix software bugs faster with Demo</h3><span class="meta">◈ Blog</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Newsletter（深色） ===== -->
+<section id="newsletter" class="theme-dark newsletter">
+  <div class="container">
+    <div class="newsletter-grid">
+      <div class="newsletter-copy">
+        <h2>Create what's exciting.<br>Maintain what's essential.</h2>
+        <p class="sub">Use Demo Code where you work</p>
+        <div class="cta-row">
+          <a class="btn" style="background:var(--gray-050);color:var(--gray-950)" href="#pricing">Get Demo Code ⌄</a>
+          <span class="chip"><span><span class="cmd">irm</span> https://demo.example/install.ps1 | <span style="color:var(--sky)">iex</span></span><button type="button" aria-label="复制命令" onclick="copyCmd(this)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h2"/></svg></button></span>
+        </div>
+        <p class="fine">Or read the <a href="#resources">documentation</a></p>
+      </div>
+      <div class="newsletter-card">
+        <span class="pictogram"><svg viewBox="0 0 56 56"><path d="M12 24h32v20H12z"/><path d="M12 24l16 12 16-12"/><path d="M36 12v8M36 12h8l-2 4 2 4h-8"/></svg></span>
+        <h3>Get the developer newsletter</h3>
+        <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+        <form class="email-field" onsubmit="return fakeSubmit(this)">
+          <input type="email" placeholder="Enter your email" aria-label="邮箱" required>
+          <button class="send" type="submit" aria-label="订阅">→</button>
+        </form>
+        <p class="privacy">Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.（测试表单）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 页脚（深色） ===== -->
+<footer class="theme-dark site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="spark">✳</span><span class="brand-name">Demo</span></a>
+        <form class="footer-ask" onsubmit="return fakeSubmit(this)">
+          <input type="text" placeholder="How can I help you today?" aria-label="提问">
+          <button class="send" type="submit" aria-label="发送">↑</button>
+        </form>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul><li><a href="#top">Demo</a></li><li><a href="#top">Demo Code</a></li><li><a href="#top">Demo Cowork</a></li><li><a href="#top">Demo Design</a></li><li><a href="#top">Demo Science</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Enterprise</h4>
+          <ul><li><a href="#pricing">Overview</a></li><li><a href="#pricing">Demo Code for Enterprise</a></li><li><a href="#integrations">Customer support</a></li><li><a href="#integrations">Cybersecurity</a></li><li><a href="#integrations">Legal</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul><li><a href="#resources">Developer docs</a></li><li><a href="#resources">Developer blog</a></li><li><a href="#resources">Community</a></li><li><a href="#resources">Console</a></li><li><a href="#resources">Engineering at Demo</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Policy</a></li><li><a href="#top">Research</a></li><li><a href="#top">News</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div>
+        <div class="wordmark">DEMO LABS</div>
+        <p style="margin-top:8px">© 2026 Demo Labs · 测试备案号 00000000000000</p>
+      </div>
+      <div class="footer-social">
+        <svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>
+        <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg>
+        <svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V8c0-1.5 3-1.5 3 0v3"/></svg>
+        <svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M7 6l4 2-4 2z"/></svg>
+        <button class="lang-pill" type="button">◌ English ⌄</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- 星芒精灵条带：84 帧 / 16px，终端小星芒 8 帧 / 14px ---- */
+  document.querySelectorAll(".spark-viewport").forEach(function(vp){
+    var frames = parseInt(vp.dataset.frames || "84", 10);
+    var strip = vp.querySelector(".spark-strip");
+    strip.style.setProperty("--frames", frames);
+    var html = "";
+    for (var i = 0; i < frames; i++) {
+      html += '<span style="transform:rotate(' + (i * 360 / frames) + 'deg)">✳</span>';
+    }
+    strip.innerHTML = html;
+    if (reduced) strip.style.animation = "none";
+  });
+
+  /* ---- 定价数据与切换（cardRaise 重触发） ---- */
+  var plans = {
+    team: {
+      banner: "Available on Team and Enterprise",
+      feats: ["Code Review","Demo Code on web and mobile","Demo Cowork","Demo Design, Slides, and Docs"],
+      cards: [
+        {icon:'<path d="M8 20h28v24H8z"/><path d="M8 20l4-10h20l4 10"/><path d="M14 28h6v8h-6zM26 28h6v8h-6z"/>', name:"Team", desc:"Demo Code for every seat, with self-serve seat management and up to $500 per month in pooled API credits.", price:"$20", note:"Per seat / month if billed annually. For teams of 2 to 150.", cta:"Get Team plan"},
+        {icon:'<path d="M12 44V14l12-6v36"/><path d="M24 20l12 4v20"/><path d="M16 18h4M16 26h4M16 34h4M28 28h4M28 36h4"/>', name:"Enterprise", desc:"Everything in Team, plus Demo Security, usage and ROI analytics, role-based access, spend limits, and custom data controls.", price:"Custom", note:"Annual billing. Contact sales for a quote.", cta:"Get Enterprise plan"}
+      ]
+    },
+    individual: {
+      banner: "Available on Pro and Max",
+      feats: ["Demo Code in the terminal","Desktop and web sessions","Priority access at peak times"],
+      cards: [
+        {icon:'<circle cx="22" cy="16" r="7"/><path d="M8 44c0-8 6-14 14-14s14 6 14 14"/>', name:"Pro", desc:"For everyday coding: agentic sessions in your terminal and editor with generous monthly usage.", price:"$17", note:"Per month if billed annually. $20 monthly.", cta:"Get Pro plan"},
+        {icon:'<path d="M22 6l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>', name:"Max", desc:"5× or 20× more usage than Pro, higher output limits, and early access to advanced features.", price:"$100", note:"Per month, from. Scales with usage tier.", cta:"Get Max plan"}
+      ]
+    }
+  };
+  var grid = document.getElementById("pricingGrid");
+  function renderPlans(key){
+    var data = plans[key];
+    grid.innerHTML = data.cards.map(function(c){
+      return '<article class="price-card' + (reduced ? '' : ' raise') + '">' +
+        '<span class="pictogram"><svg viewBox="0 0 44 44">' + c.icon + '</svg></span>' +
+        '<h3>' + c.name + '</h3><p>' + c.desc + '</p>' +
+        '<div><div class="price-line">' + c.price + '</div><div class="price-note">' + c.note + '</div></div>' +
+        '<a class="btn btn-primary btn-block" href="#newsletter">' + c.cta + '</a></article>';
+    }).join("");
+    document.getElementById("planBannerTitle").textContent = data.banner;
+    document.getElementById("planFeats").innerHTML = data.feats.map(function(f){ return "<span>" + f + "</span>"; }).join("");
+    if (!reduced) {
+      grid.querySelectorAll(".price-card").forEach(function(card){
+        card.classList.remove("raise");
+        void card.offsetWidth;
+        card.classList.add("raise");
+      });
+    }
+  }
+  renderPlans("team");
+  document.querySelectorAll(".segmented [role=tab]").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".segmented [role=tab]").forEach(function(t){ t.setAttribute("aria-selected", "false"); });
+      tab.setAttribute("aria-selected", "true");
+      renderPlans(tab.dataset.plan);
+    });
+  });
+
+  /* ---- 终端脚本回放（JS 打字机，Tab 切换重置重播） ---- */
+  var scripts = {
+    onboarding: [
+      {t:"user", s:"I'm new to this codebase. Can you explain it to me?"},
+      {t:"work", s:"I'll analyze the codebase structure and provide a high-level overview."},
+      {t:"work", s:"Analyze(what: \"codebase structure\", focus: \"architecture and key features\")"},
+      {t:"text", s:"This is an open-source virtual whiteboard application with a hand-drawn style. It's designed for creating diagrams, wireframes, and collaborative drawings."},
+      {t:"code", s:"## Purpose\n- Web-based drawing tool with infinite canvas\n- Hand-drawn aesthetic for shapes, arrows, text\n- End-to-end encrypted collaboration\n- Works offline as a PWA"},
+      {t:"code", s:"## Architecture\nThe project is a monorepo with these main components:\n1. Core Package — React component library\n2. App Layer — routing, state, persistence\n3. Sync Service — realtime collaboration"}
+    ],
+    triage: [
+      {t:"user", s:"Triage the open issues and pick the ones we can fix today."},
+      {t:"work", s:"Reading 14 open issues from the tracker…"},
+      {t:"text", s:"Three issues are small, well-scoped, and have reproduction steps: #412 (date parsing), #418 (focus trap), #421 (retry backoff)."},
+      {t:"work", s:"Fixing #412 · writing regression test first"},
+      {t:"code", s:"✓ test(date): parse ISO week dates across timezones\n✓ fix(date): normalize to UTC before comparison\n✓ 214 tests passing — opened PR #431"}
+    ],
+    migrate: [
+      {t:"user", s:"Migrate the billing module off the deprecated SDK."},
+      {t:"work", s:"Mapping 23 call sites across 9 files…"},
+      {t:"text", s:"The deprecated SDK is used for charges, refunds, and webhooks. I'll swap in the new client, keep the public interface, and run the suite after each file."},
+      {t:"work", s:"Rewriting charges.ts · refunds.ts · webhooks.ts"},
+      {t:"code", s:"✓ 23 call sites migrated\n✓ typecheck clean\n✓ full suite passing — committed on branch migrate/billing-sdk"}
+    ]
+  };
+  var termBody = document.getElementById("termBody");
+  var playTimer = null;
+  function renderFull(lines){
+    termBody.innerHTML = lines.map(function(l){
+      return '<div class="term-line ' + l.t + '">' + escapeHtml(l.s) + '</div>';
+    }).join("");
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function play(key){
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    var lines = scripts[key];
+    if (reduced) { renderFull(lines); return; }
+    termBody.innerHTML = "";
+    var li = 0, ci = 0, node = null;
+    var total = lines.reduce(function(n,l){ return n + l.s.length; }, 0);
+    var perTick = Math.max(2, Math.ceil(total / 80)); /* ~2.4s 回放 */
+    playTimer = setInterval(function(){
+      var budget = perTick;
+      while (budget > 0 && li < lines.length) {
+        if (!node) {
+          node = document.createElement("div");
+          node.className = "term-line " + lines[li].t;
+          termBody.appendChild(node);
+        }
+        var take = Math.min(budget, lines[li].s.length - ci);
+        ci += take; budget -= take;
+        node.textContent = lines[li].s.slice(0, ci);
+        if (ci >= lines[li].s.length) { li++; ci = 0; node = null; }
+      }
+      if (li >= lines.length) { clearInterval(playTimer); playTimer = null; }
+    }, 30);
+  }
+  play("onboarding");
+  document.querySelectorAll(".term-tabs [role=tab]").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".term-tabs [role=tab]").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      play(tab.dataset.script);
+    });
+  });
+
+  /* ---- FAQ 手风琴 ---- */
+  document.querySelectorAll(".faq-q").forEach(function(q){
+    q.addEventListener("click", function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle("open");
+      q.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---- 表单与复制（测试行为） ---- */
+  window.fakeSubmit = function(form){
+    var btn = form.querySelector(".send");
+    if (btn) { btn.textContent = "✓"; setTimeout(function(){ btn.textContent = btn.closest(".footer-ask") ? "↑" : "→"; }, 1500); }
+    form.reset();
+    return false;
+  };
+  window.copyCmd = function(btn){
+    var text = btn.parentElement.textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+    btn.innerHTML = "✓";
+    setTimeout(function(){
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h2"/></svg>';
+    }, 1200);
+  };
+})();
+</script>
+</body>
+</html>
