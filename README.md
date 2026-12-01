@@ -188,6 +188,16 @@
 
 > 苹果风格美学，搭配丰富的网格渐变、高级感模糊与克制的布局。
 
+### [Hues Live Canvas](./templates/Hues-Live-Canvas/)
+
+<p>
+  <img src="./assets/screenshots/Hues-Live-Canvas-01-gradient-hero.png" width="32.5%" alt="Hues Live Canvas — slide 01" />
+  <img src="./assets/screenshots/Hues-Live-Canvas-02-product-stage.png" width="32.5%" alt="Hues Live Canvas — slide 02" />
+  <img src="./assets/screenshots/Hues-Live-Canvas-03-prompt-footer.png" width="32.5%" alt="Hues Live Canvas — slide 03" />
+</p>
+
+> 暖白舞台与高饱和渐变积木插画构成明亮的产品叙事：首屏指针视差、循环浮动、实时渐变面板，三幕产品时间线、逐词引用、3D 案例轮播与 Prompt 扫光输入均按源站节奏复刻，支持完整响应式与减少动态降级。
+
 ### [Industrial](./templates/Industrial/)
 
 <p>

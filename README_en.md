@@ -188,6 +188,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Apple-inspired aesthetic with rich mesh gradients, premium blur, and constrained layouts.
 
+### [Hues Live Canvas](./templates/Hues-Live-Canvas/)
+
+<p>
+  <img src="./assets/screenshots/Hues-Live-Canvas-01-gradient-hero.png" width="32.5%" alt="Hues Live Canvas — slide 01" />
+  <img src="./assets/screenshots/Hues-Live-Canvas-02-product-stage.png" width="32.5%" alt="Hues Live Canvas — slide 02" />
+  <img src="./assets/screenshots/Hues-Live-Canvas-03-prompt-footer.png" width="32.5%" alt="Hues Live Canvas — slide 03" />
+</p>
+
+> A warm-white stage meets a saturated gradient-block illustration. Pointer parallax, looping floats, live gradient panels, a three-act product timeline, word-by-word quotes, a 3D case carousel, and a sweeping prompt input preserve the source rhythm across responsive layouts and reduced-motion modes.
+
 ### [Industrial](./templates/Industrial/)
 
 <p>
